@@ -10,7 +10,12 @@ import { sanitizeId, extractDocIdFromUrl } from "./codaid.js";
  * @param {string} parentId - Compound parent container ID.
  * @returns {Object} Synthetic Drive file metadata object.
  */
-export const createSyntheticCanvasFile = (docId, pageId, pageName, parentId) => {
+export const createSyntheticCanvasFile = (
+  docId,
+  pageId,
+  pageName,
+  parentId,
+) => {
   const syntheticId = `${docId}/${pageId}/_canvas`;
   return {
     id: syntheticId,
@@ -51,10 +56,47 @@ export const appendSyntheticCanvasFiles = (pages, docId, targetList) => {
         docId,
         rawPageId,
         pageName,
-        `${docId}/${rawPageId}`
-      )
+        `${docId}/${rawPageId}`,
+      ),
     );
   });
+};
+
+// take a drive reponse and make it look like a sheet response
+export const translateToSheet = (data) => {
+  const { __platformCustom, id, name } = data
+  const { item } = __platformCustom || {}
+  if (!item) throw new Error("...expected a coda table item but got no item");
+  if (item.type !== "table")
+    throw new Error("...expected item type of coda table but got " + data.contentType)
+
+
+  // we're only supporting 1 sheet per spreadsheet for now
+  // perhaps this will change as we finesse the data model,
+  // but it's a good starting point
+
+
+  const title = name || "Untitled"
+  const index = 0
+  return {
+    spreadsheetId: id,
+    properties: {
+      title,
+    },
+    sheets: [{
+      properties: {
+        sheetId: item.id,
+        title: name || 'Sheet ' + (index + 1),
+        index: 0,
+        gridProperties: {
+          // is this the starting row count or data row count ?
+          rowCount: item.rowCount,
+          // todo ... there is apparently no columncount available for a coda table. 
+          columnCount: 26,
+        }
+      },
+    }],
+  };  
 };
 
 /**
@@ -70,7 +112,7 @@ export const translateCodaResource = (
   item,
   parentId = "root",
   overrideMimeType = null,
-  forcedDocId = null
+  forcedDocId = null,
 ) => {
   if (!item) return null;
 

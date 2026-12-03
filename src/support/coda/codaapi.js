@@ -46,6 +46,9 @@ export class CodaAPI {
     this.account = newAccountResource(this);
     this.folders = newFoldersResource(this);
     this.workspaces = newWorkspacesResource(this);
+
+    /// synonyms
+    this.spreadsheets = this.tables
   }
 
   /**
@@ -145,7 +148,8 @@ export class CodaAPI {
 
     if (!res.ok) {
       const message =
-        `${data?.message || ""}` +
+        `${data?.message || ""}` + 
+        ` path: ${path}, method: ${method}, ` + 
         ` HTTP error ${res.status}: ${res.statusText}`;
       throw new CodaAPIError(message, res.status, data);
     }

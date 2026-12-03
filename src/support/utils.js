@@ -1,7 +1,34 @@
 import is, { isNonEmptyString } from "@sindresorhus/is";
 import { assert } from "@sindresorhus/is";
 import { slogger } from "./slogger.js";
+import Papa from "papaparse";
 
+/**
+ * 1:1 drop-in replacement for Utilities.parseCsv
+ * @param {string} csv - The CSV text string.
+ * @param {string} [delimiter] - Optional custom delimiter (default: auto-detected or comma).
+ * @returns {string[][]} 2D array of string values.
+ */
+const parseCsv = (csv, delimiter = "", dynamicTyping = true) => {
+  if (!is.string(csv)) {
+    throw new Error("parseCsv: csv must be a string");
+  }
+  if (!is.string(delimiter)) {
+    throw new Error("parseCsv: delimiter must be a string");
+  }
+  // apps script returns empty array for emty csv
+  if (!csv) return []
+
+  
+  const results = Papa.parse(csv, {
+    delimiter: delimiter, // Empty string enables auto-detection
+    skipEmptyLines: false,      // GAS preserves empty trailing lines
+    dynamicTyping: dynamicTyping,
+    // empty string in gas are ""
+    transform: (value) => value === null ? "" : value,
+  });
+  return results.data;
+}
 const isNU = (item) => is.null(item) || is.undefined(item);
 
 const arrify = (item) => (is.array(item) ? item : isNU(item) ? item : [item]);
@@ -727,6 +754,7 @@ const stripEsmKeywords = (content) => {
 };
 
 export const Utils = {
+  parseCsv,
   stripEsmKeywords,
   lobify,
   stringCircular,

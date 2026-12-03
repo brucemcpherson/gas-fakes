@@ -501,56 +501,8 @@ class FakeUtilities {
    */
   parseCsv(csv, delimiter = ',') {
     Utils.assert.string(csv);
-    const rows = [];
-    let currentRow = [];
-    let currentField = '';
-    let inQuotes = false;
-    
-    for (let i = 0; i < csv.length; i++) {
-      const char = csv[i];
-      const nextChar = csv[i + 1];
-      
-      if (inQuotes) {
-        if (char === '"' && nextChar === '"') {
-          currentField += '"';
-          i++;
-        } else if (char === '"') {
-          inQuotes = false;
-        } else {
-          currentField += char;
-        }
-      } else {
-        if (char === '"') {
-          inQuotes = true;
-        } else if (char === delimiter) {
-          currentRow.push(currentField);
-          currentField = '';
-        } else if (char === '\r' && nextChar === '\n') {
-          currentRow.push(currentField);
-          rows.push(currentRow);
-          currentRow = [];
-          currentField = '';
-          i++;
-        } else if (char === '\n' || char === '\r') {
-          currentRow.push(currentField);
-          rows.push(currentRow);
-          currentRow = [];
-          currentField = '';
-        } else {
-          currentField += char;
-        }
-      }
-    }
-    
-    if (currentRow.length > 0 || currentField !== '') {
-      currentRow.push(currentField);
-      rows.push(currentRow);
-    } else if (csv.endsWith('\n') || csv.endsWith('\r')) {
-       // match Apps Script behavior for trailing newline
-       // rows.push(['']);
-    }
-    
-    return rows;
+    Utils.assert.string(delimiter);
+    return Utils.parseCsv (csv,delimiter)
   }
 
   /**

@@ -215,7 +215,6 @@ export const advClassMaker = (props) => {
 
   return Proxies.guard(ob);
 };
-
 /**
  * note that functions like Sheets.newGridRange() etc create objects that contain get and set functions
  * the makesynchronous functions need data that can be serialized. so we need to string/parse to normlaize them

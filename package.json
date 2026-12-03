@@ -26,6 +26,7 @@
     "keyv-file": "^5.3.3",
     "mime": "^4.1.0",
     "mysql2": "^3.20.0",
+    "papaparse": "^5.7.0",
     "pg": "^8.20.0",
     "prompts": "^2.4.2",
     "sleep-synchronously": "^2.0.0",

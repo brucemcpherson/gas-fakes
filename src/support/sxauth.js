@@ -243,6 +243,13 @@ export const sxInit = async ({
     }
   }
 
+  // --- lsn Auth Block
+  if (platforms.includes("lsn")) {
+
+
+
+
+  }
   // --- KSuite Auth Block ---
   if (platforms.includes("ksuite")) {
     const kToken = process.env.KSUITE_TOKEN;
