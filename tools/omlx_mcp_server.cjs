@@ -23,7 +23,7 @@ function envOr(key, fallback) {
 }
 
 const BASE_URL = envOr('AGY_CUSTOM_BASE_URL', 'http://localhost:8000/v1');
-const MODEL = envOr('AGY_DEFAULT_MODEL', 'gemma-4-e4b-it-OptiQ-4bit');
+const MODEL = envOr('AGY_DEFAULT_MODEL', 'Qwen3.5-4B-MLX-4bit');
 const API_KEY = envOr('AGY_CUSTOM_API_KEY', 'trumpity');
 
 log(`Configuration: URL=${BASE_URL}, MODEL=${MODEL}, LOG=${logFile}`);

@@ -15,6 +15,19 @@ import { getMsGraphToken, mapGasScopesToMsGraph } from "./msgraph/msauth.js";
 import { MsGraph } from "./msgraph/msclient.js";
 import { CodaConstants } from "./coda/constants.js";
 import { fetchCodaProfile } from "./coda/codaauth.js";
+import { getLsnToken } from "./lsn/lsnauth.js";
+import { newLsnDrive } from "./lsn/lsndrive.js";
+
+const decodeJwtPayload = (token) => {
+  if (!token || typeof token !== "string") return null;
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
+  try {
+    return JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
+  } catch {
+    return null;
+  }
+};
 
 let _loggedSummary = false;
 
@@ -237,7 +250,8 @@ export const sxInit = async ({
       if (
         !platforms.includes("ksuite") &&
         !platforms.includes("msgraph") &&
-        !platforms.includes("coda")
+        !platforms.includes("coda") &&
+        !platforms.includes("lsn")
       )
         throw err;
     }
@@ -245,10 +259,69 @@ export const sxInit = async ({
 
   // --- lsn Auth Block
   if (platforms.includes("lsn")) {
+    try {
+      Auth.setPlatform("lsn");
+      const targetUser =
+        process.env.LSN_SUBJECT ||
+        process.env.LSN_TARGET_USER ||
+        process.env.LSN_USER_EMAIL ||
+        null;
 
+      const lsnToken = await getLsnToken(targetUser);
+      // at this point we dont know the effective user
+      const lsnDrive = newLsnDrive({
+        token: lsnToken,
+        effectiveUser: undefined,
+      });
+      const me = await lsnDrive.getEffectiveUser();
 
+      if (!me || (!me.id && !me.email)) {
+        throw new Error("Could not retrieve LSN user info.");
+      }
 
+      const effectiveUser = {
+        id: String(me.id || me.email),
+        email: me.email,
+        name: me.full_name || me.short_name || me.email,
+        token: lsnToken,
+      };
 
+      let activeUser = effectiveUser;
+      if (targetUser) {
+        const serviceToken = await getLsnToken(null);
+        const saClaims = decodeJwtPayload(serviceToken);
+        if (saClaims) {
+          activeUser = {
+            id: String(saClaims.sub || saClaims.email || "service-account"),
+            email: saClaims.email || saClaims.sub,
+            name: saClaims.name || saClaims.preferred_username,
+            token: serviceToken,
+          };
+        }
+      }
+
+      const tokenClaims = decodeJwtPayload(lsnToken);
+
+      identities.lsn = {
+        activeUser,
+        effectiveUser,
+        accessToken: lsnToken,
+        projectId: null,
+        tokenScopes: tokenClaims?.scope || "",
+        authMethod: targetUser ? "token-exchange" : "client_credentials",
+      };
+
+      Auth.setIdentity("lsn", identities.lsn);
+    } catch (err) {
+      syncWarn(`LSN authentication failed: ${err.message}`);
+      if (
+        !platforms.includes("google") &&
+        !platforms.includes("ksuite") &&
+        !platforms.includes("msgraph") &&
+        !platforms.includes("coda")
+      )
+        throw err;
+    }
   }
   // --- KSuite Auth Block ---
   if (platforms.includes("ksuite")) {
@@ -290,7 +363,8 @@ export const sxInit = async ({
         if (
           !platforms.includes("google") &&
           !platforms.includes("msgraph") &&
-          !platforms.includes("coda")
+          !platforms.includes("coda") &&
+          !platforms.includes("lsn")
         )
           throw err;
       }
@@ -337,7 +411,8 @@ export const sxInit = async ({
         if (
           !platforms.includes("google") &&
           !platforms.includes("msgraph") &&
-          !platforms.includes("ksuite")
+          !platforms.includes("ksuite") &&
+          !platforms.includes("lsn")
         )
           throw err;
       }
@@ -393,7 +468,8 @@ export const sxInit = async ({
       if (
         !platforms.includes("google") &&
         !platforms.includes("ksuite") &&
-        !platforms.includes("coda")
+        !platforms.includes("coda") &&
+        !platforms.includes("lsn")
       )
         throw err;
     }

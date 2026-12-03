@@ -2,7 +2,8 @@ export const Platforms = {
   GOOGLE: 'google',
   KSUITE: 'ksuite',
   MSGRAPH: 'msgraph',
-  CODA: 'coda'
+  CODA: 'coda',
+  LSN: 'lsn'
 };
 
 export const PlatformDefaults = {

@@ -150,6 +150,11 @@ export async function initializeConfiguration(options = {}) {
           value: "coda",
           selected: currentPlatforms.includes("coda")
         },
+        {
+          title: "La Suite Numérique (LSN)",
+          value: "lsn",
+          selected: currentPlatforms.includes("lsn")
+        },
       ],
       hint: "- Use space to select/deselect. Press Enter to submit.",
     });
@@ -560,6 +565,49 @@ export async function initializeConfiguration(options = {}) {
     Object.assign(responses, codaResponses);
   }
 
+  // --- Step 4.6: La Suite Numérique (LSN) Configuration ---
+  if (platforms.includes("lsn")) {
+    console.log("\n--- Configuring La Suite Numérique (LSN) backend ---");
+    const lsnQuestions = [
+      {
+        type: "text",
+        name: "LSN_DRIVE_API_URL",
+        message: "Enter your LSN Drive API URL",
+        initial: existingConfig.LSN_DRIVE_API_URL || "http://localhost:8070",
+      },
+      {
+        type: "text",
+        name: "LSN_KEYCLOAK_TOKEN_URL",
+        message: "Enter your LSN Keycloak token URL",
+        initial: existingConfig.LSN_KEYCLOAK_TOKEN_URL || "",
+      },
+      {
+        type: "text",
+        name: "LSN_SERVICE_ACCOUNT_CLIENT_ID",
+        message: "Enter your LSN Service Account Client ID",
+        initial: existingConfig.LSN_SERVICE_ACCOUNT_CLIENT_ID || "drive-service-account",
+      },
+      {
+        type: "password",
+        name: "LSN_SERVICE_ACCOUNT_CLIENT_SECRET",
+        message: "Enter your LSN Service Account Client Secret",
+        initial: existingConfig.LSN_SERVICE_ACCOUNT_CLIENT_SECRET || "",
+      },
+      {
+        type: "text",
+        name: "LSN_SUBJECT",
+        message: "Enter LSN user email/UUID to impersonate (optional, leave blank for service account)",
+        initial: existingConfig.LSN_SUBJECT || "",
+      },
+    ];
+    const lsnResponses = await prompts(lsnQuestions);
+    if (typeof lsnResponses.LSN_DRIVE_API_URL === "undefined") {
+      console.log("Initialization cancelled.");
+      return;
+    }
+    Object.assign(responses, lsnResponses);
+  }
+
   // --- Step 5: Shared Remaining Config ---
   const remainingQuestions = [
     {
@@ -629,7 +677,11 @@ export async function initializeConfiguration(options = {}) {
   // --- Confirmation and Saving ---
   console.log("\n------------------ Summary ------------------");
   Object.entries(responses).forEach(([key, value]) => {
-    if (value !== undefined) console.log(`${key}: ${key.includes('TOKEN') ? '********' : value}`);
+    const isSensitive =
+      (key.includes('TOKEN') && !key.endsWith('_URL')) ||
+      key.includes('SECRET') ||
+      key.includes('API_KEY');
+    if (value !== undefined) console.log(`${key}: ${isSensitive ? '********' : value}`);
   });
   console.log("-------------------------------------------");
 
@@ -840,6 +892,39 @@ export async function authenticateUser(options = {}) {
         console.error("Error: KSUITE_TOKEN appears invalid.");
       } else {
         console.log("KSuite token format validated.");
+      }
+    }
+
+    if (platform === "lsn") {
+      console.log("\n--- Authenticating La Suite Numérique (LSN) ---");
+      const requiredLsnVars = [
+        "LSN_DRIVE_API_URL",
+        "LSN_KEYCLOAK_TOKEN_URL",
+        "LSN_SERVICE_ACCOUNT_CLIENT_ID",
+        "LSN_SERVICE_ACCOUNT_CLIENT_SECRET",
+      ];
+      const missingLsnVars = requiredLsnVars.filter((name) => !process.env[name]);
+      if (missingLsnVars.length > 0) {
+        console.error(`Error: Missing LSN environment variables in .env: ${missingLsnVars.join(", ")}`);
+        continue;
+      }
+
+      try {
+        const { getLsnToken } = await import("../support/lsn/lsnauth.js");
+        const { newLsnDrive } = await import("../support/lsn/lsndrive.js");
+        const targetUser =
+          process.env.LSN_SUBJECT ||
+          process.env.LSN_TARGET_USER ||
+          process.env.LSN_USER_EMAIL ||
+          null;
+        const token = await getLsnToken(targetUser);
+        const lsnDrive = newLsnDrive({ token });
+        const me = await lsnDrive.getEffectiveUser();
+        console.log("Successfully authenticated with La Suite Numérique (LSN).");
+        console.log(`...Connected as: ${me.full_name || me.short_name || me.email} (${me.email})`);
+      } catch (err) {
+        console.error(`LSN authentication failed: ${err.message}`);
+        process.exit(1);
       }
     }
 

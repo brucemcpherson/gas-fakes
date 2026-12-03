@@ -4,23 +4,37 @@ import { Syncit } from '../../support/syncit.js'
 import { Auth } from '../../support/auth.js'
 class FakeSession {
   constructor() {
-    // Active user is the impersonated user (the one we're acting as)
-    this._activeUser = newFakeUser(Syncit.fxGetAccessTokenInfo().tokenInfo)
-    // Effective user is also the impersonated user in this context
-    this._effectiveUser = newFakeUser(Syncit.fxGetAccessTokenInfo().tokenInfo)
+    this._usersByPlatform = new Map()
+    this._getUsersForPlatform()
+  }
+  _getUsersForPlatform() {
+    const platform = Auth.getPlatform() || 'google'
+    if (!this._usersByPlatform.has(platform)) {
+      const tokenInfo = Syncit.fxGetAccessTokenInfo().tokenInfo
+      this._usersByPlatform.set(platform, {
+        // Active user is the impersonated user (the one we're acting as)
+        activeUser: newFakeUser(tokenInfo),
+        // Effective user is also the impersonated user in this context
+        effectiveUser: newFakeUser(tokenInfo)
+      })
+    }
+    return this._usersByPlatform.get(platform)
+  }
+  __reset() {
+    this._usersByPlatform.clear()
   }
   getActiveUser() {
-    return this._activeUser
+    return this._getUsersForPlatform().activeUser
   }
   get __activeUser() {
     return this.getActiveUser()
   }
   /**
    * there's no difference between active/effective on node
-   * @returns {string}
+   * @returns {FakeUser}
    */
   getEffectiveUser() {
-    return this._effectiveUser
+    return this._getUsersForPlatform().effectiveUser
   }
   /**
    * @returns {string}

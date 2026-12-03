@@ -17,6 +17,10 @@ import {
   handleKSuiteDrive,
   handleKSuiteStream,
 } from "./ksuite/handleksuite.js";
+import {
+  handleLsnDrive,
+  handleLsnStream,
+} from "./lsn/handlelsn.js";
 
 import { handleCodaDrive } from "./coda/codadrive.js";
 import { sxOneDriveStreamUpMedia, sxOneDriveMedia, handleOneDrive } from "./msgraph/sxonedrive.js";
@@ -25,6 +29,10 @@ import { sxOneDriveStreamUpMedia, sxOneDriveMedia, handleOneDrive } from "./msgr
 export const sxDrive = async (Auth, { prop, method, params, options }) => {
   if (Auth.getPlatform() === "ksuite") {
     return handleKSuiteDrive(Auth, { prop, method, params, options });
+  }
+
+  if (Auth.getPlatform() === "lsn") {
+    return handleLsnDrive(Auth, { prop, method, params, options });
   }
 
   if (Auth.getPlatform() === "msgraph") {
@@ -121,6 +129,18 @@ export const sxStreamUpMedia = async (
     });
   }
 
+  if (platform === "lsn") {
+    return handleLsnStream(Auth, {
+      resource,
+      bytes,
+      fields,
+      method,
+      mimeType,
+      fileId,
+      params,
+    });
+  }
+
   // this is the node drive service
   const drive = getDriveApiClient();
 
@@ -206,6 +226,10 @@ export const sxDriveExport = async (Auth, { id: fileId, mimeType }) => {
     throw new Error("sxDriveExport not implemented for KSuite in POC");
   }
 
+  if (Auth.getPlatform() === "lsn") {
+    throw new Error("sxDriveExport not implemented for LSN yet");
+  }
+
   if (Auth.getPlatform() === "msgraph") {
     throw new Error("sxDriveExport not implemented for MS Graph in POC");
   }
@@ -232,6 +256,10 @@ export const sxDriveMedia = async (Auth, { id: fileId }) => {
 
   if (Auth.getPlatform() === "ksuite") {
     return handleKSuiteStream(Auth, { fileId, method: "download" });
+  }
+
+  if (Auth.getPlatform() === "lsn") {
+    return handleLsnStream(Auth, { fileId, method: "download" });
   }
 
   if (Auth.getPlatform() === "coda") {

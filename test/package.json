@@ -14,6 +14,7 @@
     "test": "node test.js",
     "testlock": "node testlock.js execute",
     "testdrive": "node testdrive.js execute",
+    "testlsndrive": "node testlsndrive.js execute",
     "testksuitedrive": "node testksuitedrive.js execute",
     "testmsgraphdrive": "node testmsgraphdrive.js execute",
     "testmsgraphexcel": "node testmsgraphexcel.js execute",

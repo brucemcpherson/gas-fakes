@@ -80,6 +80,7 @@ import { testDriveSharing } from "./testdrivesharing.js";
 import { testDwdRefresh } from "./testdwdrefresh.js";
 import { testKSuiteDrive } from "./testksuitedrive.js";
 import { testKSuiteDriveSharing } from "./testksuitedrivesharing.js";
+import { testLsnDrive } from "./testlsndrive.js";
 import { testMsGraphDrive } from "./testmsgraphdrive.js";
 import { testMsGraphExcel } from "./testmsgraphexcel.js";
 import { testJdbc } from "./testjdbc.js";
@@ -143,6 +144,9 @@ export const testFakes = () => {
   console.log("\n----Test KSuite Integration----");
   testKSuiteDrive(pack);
   testKSuiteDriveSharing(pack);
+
+  console.log("\n----Test LSN Integration----");
+  testLsnDrive(pack);
 
   console.log("\n----Test MS Graph Integration----");
   testMsGraphDrive(pack);
