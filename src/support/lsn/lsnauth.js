@@ -3,6 +3,40 @@
 // Cache tokens keyed by targetUser (or 'service-account' for the base token)
 const tokenCache = new Map();
 
+const getNetworkErrorCode = (err) => {
+  if (!err || typeof err !== "object") return null;
+  if (err.cause?.code) return err.cause.code;
+  if (Array.isArray(err.cause?.errors)) {
+    const firstWithCode = err.cause.errors.find((e) => e && e.code);
+    if (firstWithCode) return firstWithCode.code;
+  }
+  return err.code || null;
+};
+
+const formatTokenFetchError = (contextLabel, url, err) => {
+  const code = getNetworkErrorCode(err);
+  if (code === "ECONNREFUSED") {
+    return (
+      `${contextLabel}: connection refused to ${url} (ECONNREFUSED). ` +
+      `Nothing is listening on that host/port—if using Docker, the LSN/Keycloak container may be stopped or not publishing this port.`
+    );
+  }
+  const causeDetail = err?.cause?.message ? ` (cause: ${err.cause.message})` : "";
+  return `${contextLabel} to ${url} failed: ${err.message}${causeDetail}`;
+};
+
+const fetchTokenWithDiagnostics = async (contextLabel, tokenUrl, params) => {
+  try {
+    return await fetch(tokenUrl, {
+      method: "POST",
+      body: params,
+    });
+  } catch (err) {
+    const message = formatTokenFetchError(contextLabel, tokenUrl, err);
+    throw new Error(message, { cause: err });
+  }
+};
+
 export const getLsnToken = async (targetUser = null) => {
   const cacheKey = targetUser || "service-account";
   const cached = tokenCache.get(cacheKey);
@@ -19,14 +53,11 @@ export const getLsnToken = async (targetUser = null) => {
     ? await getLsnToken(null)
     : await requestServiceAccountToken(config);
 
-
-
   if (!targetUser) {
     return serviceToken;
   }
 
   // 2. Exchange the service account token for an impersonated user token
-
   const params = new URLSearchParams({
     grant_type: "urn:ietf:params:oauth:grant-type:token-exchange",
     client_id: config.serviceAccountClientId,
@@ -39,10 +70,11 @@ export const getLsnToken = async (targetUser = null) => {
     scope: "openid email profile",
   });
 
-  const response = await fetch(config.keycloakTokenUrl, {
-    method: "POST",
-    body: params,
-  });
+  const response = await fetchTokenWithDiagnostics(
+    "Keycloak impersonation request",
+    config.keycloakTokenUrl,
+    params,
+  );
 
   if (!response.ok) {
     const errorText = await response.text();
@@ -69,10 +101,11 @@ const requestServiceAccountToken = async (config) => {
     client_secret: config.serviceAccountClientSecret,
   });
 
-  const response = await fetch(config.keycloakTokenUrl, {
-    method: "POST",
-    body: params,
-  });
+  const response = await fetchTokenWithDiagnostics(
+    "Keycloak service account token request",
+    config.keycloakTokenUrl,
+    params,
+  );
 
   if (!response.ok) {
     const errorText = await response.text();

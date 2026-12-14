@@ -1,7 +1,7 @@
 import { Proxies } from "../../support/proxies.js";
-import { Utils } from "../../support/utils.js";
+import { Utils, getErrorStatus } from "../../support/utils.js";
 import { slogger } from "../../support/slogger.js";
-import { ids } from "googleapis/build/src/apis/ids/index.js";
+
 
 const { is } = Utils;
 const checkArgs = (actual, expect = "boolean") => {
@@ -173,8 +173,6 @@ class FakeSandboxService {
   set labelWhitelist(value) {
     if (!is.null(value)) {
       checkArgs(value, "array");
-      // We expect objects like { label: 'name', read: true, write: false, delete: false }
-      // but for simplicity in config validation we'll just check it's an array for now
     }
     this.__state.labelWhitelist = value;
   }
@@ -185,7 +183,6 @@ class FakeSandboxService {
   set calendarWhitelist(value) {
     if (!is.null(value)) {
       checkArgs(value, "array");
-      // We expect objects like { name: 'calendar-name', read?: boolean, write?: boolean, delete?: boolean }
     }
     this.__state.calendarWhitelist = value;
   }
@@ -195,24 +192,17 @@ class FakeSandboxService {
 
   set usageLimit(value) {
     if (!is.null(value)) {
-      // expect object with read, write, trash keys optionally
-      // if passing number, assume it's "write" limit for backward compat? or throw?
-      // User requested granular limits. Let's support object.
-      // If we want backward compat, could map number -> {write: number}.
-      // But strictly speaking:
       if (typeof value === "object") {
         ["read", "write", "trash", "send"].forEach((k) => {
           if (Reflect.has(value, k) && !is.number(value[k]))
             throw new Error(`usageLimit.${k} must be a number`);
         });
       } else {
-        // If it's a number, it implies a TOTAL limit for all operations (read + write + trash + send).
         if (!is.number(value)) {
           throw new Error(
             `usageLimit must be an object {read, write, trash, send} or a number (implies total limit)`,
           );
         }
-        // value remains a number
       }
     }
     this.__state.usageLimit = value;
@@ -222,7 +212,6 @@ class FakeSandboxService {
   }
 
   get usageCount() {
-    // ensure it's initialized as object if strict
     if (
       !this.__state.usageCount ||
       typeof this.__state.usageCount !== "object"
@@ -277,30 +266,18 @@ class FakeSandboxService {
 
 class FakeBehavior {
   constructor() {
-    // this is a set of all the files this instance of gas-fakes has created
-    // the idea is that we can use this to clean up after tests or to emulate drive.file scope
-    // key is the file id
     this.__createdIds = new Map();
     this.__createdGmailIds = new Map();
     this.__createdCalendarIds = new Map();
-    // Specifically for sandbox mode - files created when sandbox mode is on
     this.__allowedIds = new Map();
     this.__allowedGmailIds = new Map();
     this.__allowedCalendarIds = new Map();
-    // in sandbox mode we only allow access to files created in this instance
-    // this is to emulate the behavior of a drive.file scope
     this.__sandboxMode = false;
-    // if you want the created files to be cleaned up on wrapup
     this.__cleanup = true;
-    // to strictly enforce sandbox mode
     this.__strictSandbox = true;
     this.__idWhitelist = null;
-
-    // we'll record all roots here (platform, id)
     this.__roots = new Map();
 
-    // individually settable services
-    // BRIDGE: Use a Proxy to dynamically handle services, even those registered later
     this.__sandboxService = new Proxy(
       {},
       {
@@ -308,7 +285,6 @@ class FakeBehavior {
           if (typeof name !== "string" || name.startsWith("__"))
             return target[name];
 
-          // EXCLUSION: CacheService and PropertiesService are NOT intended to be sandboxed
           if (name === "CacheService" || name === "PropertiesService")
             return undefined;
 
@@ -318,10 +294,8 @@ class FakeBehavior {
           return target[name];
         },
         ownKeys: (target) => {
-          // When asked for keys, ensure all registered services are present in the target
           if (globalThis.ScriptApp?.__registeredServices) {
             globalThis.ScriptApp.__registeredServices.forEach((s) => {
-              // EXCLUSION: CacheService and PropertiesService are NOT intended to be sandboxed
               if (
                 s !== "CacheService" &&
                 s !== "PropertiesService" &&
@@ -359,7 +333,6 @@ class FakeBehavior {
   }
   isRegisteredRoot(id, platform) {
     if (id === "root") return true;
-    // otherwise see if its a registered root
     const key = this.__platformKey(platform || ScriptApp.__platform, id);
     return this.roots.has(key);
   }
@@ -409,7 +382,6 @@ class FakeBehavior {
     if (!this.__idWhitelist) {
       this.__idWhitelist = [];
     }
-    // avoid duplicates by id
     if (!this.__idWhitelist.find((i) => i.id === item.id)) {
       this.__idWhitelist.push(item);
     }
@@ -451,7 +423,6 @@ class FakeBehavior {
   get sandboxMode() {
     return this.__sandboxMode;
   }
-  // synonyms because i originally published with miscased sandBox
   set sandBoxMode(value) {
     this.__sandboxMode = value;
   }
@@ -480,12 +451,9 @@ class FakeBehavior {
     return this;
   }
 
-  // addfile is different to whiltelist file, in that it also registers this as a created file
   addFile(id, force = false) {
-    // we cant add roots here so just return
     if (this.isRegisteredRoot(id)) return id;
 
-    // we normally dont register files if we're not in sanbox mode, but we can force it
     if (this.sandboxMode || force) {
       this.addFileToCreated(id);
     }
@@ -506,9 +474,7 @@ class FakeBehavior {
     return id;
   }
 
-  // this is about whitelist files, not created files
   whitelistFile(idx) {
-    // no need to whitelist roots
     if (this.isRegisteredRoot(idx)) return idx;
     const { platform, id } = this.makeKnown(idx);
     slogger.log(`...whitelisting file ${id} on ${platform}`);
@@ -535,7 +501,6 @@ class FakeBehavior {
     }
     const platform = ScriptApp.__platform;
 
-    // Advanced services should inherit sandbox rules from their App counterparts.
     const serviceMapping = {
       Drive: "DriveApp",
       Sheets: "SpreadsheetApp",
@@ -546,14 +511,12 @@ class FakeBehavior {
     const effectiveServiceName = serviceMapping[serviceName] || serviceName;
     const serviceBehavior = this.sandboxService[effectiveServiceName];
 
-    // 1. Check if service is enabled
     if (serviceBehavior && !serviceBehavior.enabled) {
       throw new Error(
         `${effectiveServiceName} service is disabled by sandbox settings`,
       );
     }
 
-    // Determine effective sandbox mode and strictness
     const sandboxMode = serviceBehavior
       ? serviceBehavior.sandboxMode
       : this.sandboxMode;
@@ -561,12 +524,10 @@ class FakeBehavior {
       ? serviceBehavior.sandboxStrict
       : this.strictSandbox;
 
-    // If not in sandbox mode, access is allowed.
     if (!sandboxMode) {
       return true;
     }
 
-    // In sandbox mode, read access to the root folder is always allowed for DriveApp initialization.
     const isRoot = this.isRegisteredRoot(id);
     if (isRoot && accessType === "read") {
       return true;
@@ -576,7 +537,6 @@ class FakeBehavior {
       );
     }
 
-    // The whitelist is the highest authority. If an ID is on it, its rules are final.
     if (this.idWhitelist) {
       const whitelistItem = this.idWhitelist.find((item) => item.id === id);
       if (whitelistItem) {
@@ -590,18 +550,14 @@ class FakeBehavior {
       }
     }
 
-    // If not on the whitelist, check if it's a session-created file.
-    // Session files are granted full access by default (unless overridden by a more restrictive whitelist entry).
     if (this.isKnown(id)) {
       return true;
     }
 
-    // It's an external file not on the whitelist. Check strictness.
     if (strictSandbox) {
       throw new Error(`Access to file ${id} is denied by sandbox rules`);
     }
 
-    // 6. Not strict, so access is allowed.
     return true;
   }
   checkMethod(serviceName, methodName) {
@@ -610,12 +566,10 @@ class FakeBehavior {
       throw new Error(`${serviceName} service is disabled by sandbox settings`);
     }
 
-    // internal methods are always allowed
     if (methodName.startsWith("__")) {
       return true;
     }
 
-    // some methods are essential for other services to work, so they are always allowed
     if (serviceName === "DriveApp") {
       const essentialMethods = new Set([
         "getRootFolder",
@@ -639,40 +593,55 @@ class FakeBehavior {
     }
     return true;
   }
+  __resolveTrashableDriveItem(id, platform) {
+    if (!id) return null;
+    const prevPlatform = ScriptApp.__platform;
+    try {
+      if (platform) ScriptApp.__platform = platform;
+      let item = null;
+      try {
+        item = DriveApp.getFileById(id);
+      } catch (e) {
+        const msg = String(e?.message || e);
+        if (msg.includes("404") || msg.includes("Not Found")) return null;
+        try {
+          item = DriveApp.getFolderById(id);
+        } catch (ee) {
+          const folderMsg = String(ee?.message || ee);
+          if (folderMsg.includes("404") || folderMsg.includes("Not Found")) {
+            return null;
+          }
+          return null;
+        }
+      }
+      if (!item) return null;
+      if (typeof item.isTrashed === "function" && item.isTrashed()) {
+        return null;
+      }
+      return item;
+    } finally {
+      ScriptApp.__platform = prevPlatform;
+    }
+  }
   trash() {
     let trashed = [];
     const wasSandbox = this.sandboxMode;
     const currentPlatform = ScriptApp.__platform;
     this.sandboxMode = false;
     try {
-      // Drive cleanup
       if (this.__cleanup) {
         const rootId = DriveApp.getRootFolder().getId();
+        const seenIds = new Set();
         trashed = Array.from(this.__createdIds.values()).reduce(
           (acc, { id, platform }) => {
+            if (!id || seenIds.has(id)) return acc;
+            seenIds.add(id);
+
             if (id === rootId || this.isRegisteredRoot(id, platform)) {
               slogger.log(`...skipped attempt to trash root folder ` + id);
               return acc;
             }
-            let d = null;
-            try {
-              ScriptApp.__platform = platform;
-              d = DriveApp.getFileById(id);
-            } catch (e) {
-              // Ignore 404 / Not Found errors if already deleted
-              if (
-                !e.message?.includes("404") &&
-                !e.message?.includes("Not Found")
-              ) {
-                try {
-                  ScriptApp.__platform = platform;
-                  d = DriveApp.getFolderById(id);
-                } catch (ee) {
-                  // Ignore if folder lookup also fails
-                }
-              }
-            }
-
+            const d = this.__resolveTrashableDriveItem(id, platform);
             if (d && d.getId() !== rootId) {
               try {
                 ScriptApp.__platform = platform;
@@ -682,11 +651,10 @@ class FakeBehavior {
                 slogger.log(`...trashed file ${logLabel} on ${platform}`);
                 acc.push(id);
               } catch (e) {
-                // Ignore 404 / Not Found during trashing (e.g., cascade deleted by parent doc)
-                if (
-                  !e.message?.includes("404") &&
-                  !e.message?.includes("Not Found")
-                ) {
+                const es = getErrorStatus(e);
+                if (es === 404 || es === 403) {
+                  // we can ignore this - file was already trashed or we don't have permission
+                } else {
                   slogger.error(`...failed to trash file ${id}: ${e.message}`);
                 }
               }
@@ -701,7 +669,6 @@ class FakeBehavior {
         slogger.log("...skipping cleaning up sandbox files (Drive)");
       }
 
-      // Clean up Gmail artifacts
       let trashedGmail = [];
       const gmailSettings = this.sandboxService.GmailApp;
       const gmailCleanup = gmailSettings && gmailSettings.cleanup;
@@ -747,7 +714,6 @@ class FakeBehavior {
         slogger.log("...skipping cleaning up sandbox files (Gmail)");
       }
 
-      // Clean up Calendar artifacts
       let trashedCalendars = [];
       const calendarSettings = this.sandboxService.CalendarApp;
       const calendarCleanup = calendarSettings && calendarSettings.cleanup;
@@ -801,7 +767,6 @@ class FakeBehavior {
     return this.__platformKey(platform, id);
   }
 
-  // is known applies to files created in this session with the sandbox on
   __isKnown(id, mapName) {
     return mapName.has(this.getAllowedKey(id));
   }
@@ -849,3 +814,5 @@ class FakeBehavior {
     return this.__makeKnown(id, this.__allowedCalendarIds);
   }
 }
+
+

@@ -3,6 +3,7 @@
     "node": ">=22.20.0"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1188.0",
     "@azure/identity": "^4.13.1",
     "@mcpher/fake-gasenum": "^1.0.6",
     "@mcpher/gas-flex-cache": "^1.1.5",
@@ -36,6 +37,7 @@
   "scripts": {
     "pub": "npm publish --access public",
     "includes": "node ./doccreation/include-docs.js",
+    "progress:lsn": "cd ./doccreation && bash pipeline-lsn-drive.sh",
     "progress": "cd ./doccreation && bash pipeline.sh",
     "docs": "npm run includes && npm run progress && npm run gf_agent",
     "gf_agent": "node ./gf_agent/scripts/builder.js"

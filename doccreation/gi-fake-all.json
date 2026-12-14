@@ -15,8 +15,8 @@
             "description": "Gets a token that can be used to resume this iteration at a later time. This method is useful\nif processing an iterator in one execution exceeds the maximum execution time. Continuation\ntokens are generally valid for one week.",
             "returnType": "String",
             "returnDescription": "A continuation token that can be used to resume this iteration with the items that\n    remained in the iterator when the token was generated.",
-            "gas-fakes status": "not started",
-            "implementationLink": null
+            "gas-fakes status": "completed",
+            "implementationLink": "src/support/peeker.js#L22"
           },
           {
             "method": "hasNext()",
@@ -24,8 +24,8 @@
             "description": "Determines whether calling next() returns an item.",
             "returnType": "Boolean",
             "returnDescription": "true if next() returns an item; false if not.",
-            "gas-fakes status": "not started",
-            "implementationLink": null
+            "gas-fakes status": "completed",
+            "implementationLink": "src/support/peeker.js#L30"
           },
           {
             "method": "next()",
@@ -33,8 +33,8 @@
             "description": "Gets the next item in the collection of files or folders. Throws an exception if no items\nremain.",
             "returnType": "Folder",
             "returnDescription": "The next item in the collection.",
-            "gas-fakes status": "not started",
-            "implementationLink": null
+            "gas-fakes status": "completed",
+            "implementationLink": "src/support/peeker.js#L38"
           }
         ]
       },
@@ -51,7 +51,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L568"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L652"
           },
           {
             "method": "addEditor(User)",
@@ -60,7 +60,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L568"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L652"
           },
           {
             "method": "addEditors(String)",
@@ -69,7 +69,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L582"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L666"
           },
           {
             "method": "addViewer(String)",
@@ -78,7 +78,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L554"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L638"
           },
           {
             "method": "addViewer(User)",
@@ -87,7 +87,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L554"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L638"
           },
           {
             "method": "addViewers(String)",
@@ -96,7 +96,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L547"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L631"
           },
           {
             "method": "createFile(BlobSource)",
@@ -159,7 +159,7 @@
             "returnType": "Permission",
             "returnDescription": "The permissions granted to the user.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L503"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L569"
           },
           {
             "method": "getAccess(User)",
@@ -168,7 +168,7 @@
             "returnType": "Permission",
             "returnDescription": "The permissions granted to the user.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L503"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L569"
           },
           {
             "method": "getDateCreated()",
@@ -177,7 +177,7 @@
             "returnType": "Date",
             "returnDescription": "the date the Folder was created",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L178"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L195"
           },
           {
             "method": "getDescription()",
@@ -186,7 +186,7 @@
             "returnType": "String",
             "returnDescription": "the description for the Folder",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L172"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L189"
           },
           {
             "method": "getEditors()",
@@ -195,7 +195,7 @@
             "returnType": "User[]",
             "returnDescription": "The list of editors for this Folder if the user has edit access or an\n    empty array otherwise.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L220"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L241"
           },
           {
             "method": "getFiles()",
@@ -249,7 +249,7 @@
             "returnType": "String",
             "returnDescription": "the ID of the Folder",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L148"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L165"
           },
           {
             "method": "getLastUpdated()",
@@ -258,7 +258,7 @@
             "returnType": "Date",
             "returnDescription": "the date the Folder was last updated",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L168"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L185"
           },
           {
             "method": "getName()",
@@ -267,7 +267,7 @@
             "returnType": "String",
             "returnDescription": "the name of the Folder",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L156"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L173"
           },
           {
             "method": "getOwner()",
@@ -276,7 +276,7 @@
             "returnType": "User",
             "returnDescription": "The owner of this Folder.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L201"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L219"
           },
           {
             "method": "getParents()",
@@ -285,7 +285,7 @@
             "returnType": "FolderIterator",
             "returnDescription": "a collection of folders that are immediate parents of the Folder",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L192"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L210"
           },
           {
             "method": "getResourceKey()",
@@ -294,7 +294,7 @@
             "returnType": "String",
             "returnDescription": "The resource key of the Folder.",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L490"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L553"
           },
           {
             "method": "getSecurityUpdateEligible()",
@@ -303,7 +303,7 @@
             "returnType": "Boolean",
             "returnDescription": "Whether the resource key requirement can be applied for the Folder.",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L494"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L557"
           },
           {
             "method": "getSecurityUpdateEnabled()",
@@ -312,7 +312,7 @@
             "returnType": "Boolean",
             "returnDescription": "Whether the resource key requirement is enabled for this Folder.",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L497"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L561"
           },
           {
             "method": "getSharingAccess()",
@@ -321,7 +321,7 @@
             "returnType": "Access",
             "returnDescription": "which class of users can access the Folder",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L461"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L521"
           },
           {
             "method": "getSharingPermission()",
@@ -330,7 +330,7 @@
             "returnType": "Permission",
             "returnDescription": "the permissions granted to users who can access the Folder",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L432"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L492"
           },
           {
             "method": "getSize()",
@@ -339,7 +339,7 @@
             "returnType": "Integer",
             "returnDescription": "the number of bytes used to store the Folder in Drive",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L181"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L199"
           },
           {
             "method": "getUrl()",
@@ -348,7 +348,7 @@
             "returnType": "String",
             "returnDescription": "the URL that can be used to view this Folder in a Google App like\n    Drive or Docs",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L228"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L249"
           },
           {
             "method": "getViewers()",
@@ -357,7 +357,7 @@
             "returnType": "User[]",
             "returnDescription": "The list of viewers and commenters for this Folder if the user has edit\n    access or an empty array otherwise.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L212"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L233"
           },
           {
             "method": "isShareableByEditors()",
@@ -366,7 +366,7 @@
             "returnType": "Boolean",
             "returnDescription": "true if users with edit permissions are allowed to share with other users or\n    change the permissions; false if not.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L378"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L428"
           },
           {
             "method": "isStarred()",
@@ -375,7 +375,7 @@
             "returnType": "Boolean",
             "returnDescription": "true if the Folder is starred in the user's Drive; false if not",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L160"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L177"
           },
           {
             "method": "isTrashed()",
@@ -384,7 +384,7 @@
             "returnType": "Boolean",
             "returnDescription": "true if the Folder is in the trash of the user's Drive;\n    false if not",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L164"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L181"
           },
           {
             "method": "moveTo(Folder)",
@@ -393,7 +393,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L237"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L266"
           },
           {
             "method": "removeEditor(String)",
@@ -402,7 +402,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L561"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L645"
           },
           {
             "method": "removeEditor(User)",
@@ -411,7 +411,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L561"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L645"
           },
           {
             "method": "removeViewer(String)",
@@ -420,7 +420,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L575"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L659"
           },
           {
             "method": "removeViewer(User)",
@@ -429,7 +429,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L575"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L659"
           },
           {
             "method": "revokePermissions(String)",
@@ -438,7 +438,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L518"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L589"
           },
           {
             "method": "revokePermissions(User)",
@@ -447,7 +447,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L518"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L589"
           },
           {
             "method": "searchFiles(String)",
@@ -474,7 +474,7 @@
             "returnType": "Folder",
             "returnDescription": "this Folder, for chaining",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L275"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L307"
           },
           {
             "method": "setName(String)",
@@ -483,7 +483,7 @@
             "returnType": "Folder",
             "returnDescription": "this Folder, for chaining",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L283"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L315"
           },
           {
             "method": "setOwner(String)",
@@ -492,7 +492,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L535"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L611"
           },
           {
             "method": "setOwner(User)",
@@ -501,7 +501,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L535"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L611"
           },
           {
             "method": "setSecurityUpdateEnabled(Boolean)",
@@ -510,7 +510,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L500"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L565"
           },
           {
             "method": "setShareableByEditors(Boolean)",
@@ -519,7 +519,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L292"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L324"
           },
           {
             "method": "setSharing(Access,Permission)",
@@ -528,7 +528,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L302"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L334"
           },
           {
             "method": "setStarred(Boolean)",
@@ -537,7 +537,7 @@
             "returnType": "Folder",
             "returnDescription": "this Folder, for chaining",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L387"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L437"
           },
           {
             "method": "setTrashed(Boolean)",
@@ -546,7 +546,7 @@
             "returnType": "Folder",
             "returnDescription": "this Folder, for chaining",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L396"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L446"
           }
         ]
       },
@@ -606,8 +606,8 @@
             "description": "Gets a token that can be used to resume this iteration at a later time. This method is useful\nif processing an iterator in one execution exceeds the maximum execution time. Continuation\ntokens are generally valid for one week.",
             "returnType": "String",
             "returnDescription": "A continuation token that can be used to resume this iteration with the items that\n    remained in the iterator when the token was generated.",
-            "gas-fakes status": "not started",
-            "implementationLink": null
+            "gas-fakes status": "completed",
+            "implementationLink": "src/support/peeker.js#L22"
           },
           {
             "method": "hasNext()",
@@ -615,8 +615,8 @@
             "description": "Determines whether calling next() returns an item.",
             "returnType": "Boolean",
             "returnDescription": "true if next() returns an item; false if not.",
-            "gas-fakes status": "not started",
-            "implementationLink": null
+            "gas-fakes status": "completed",
+            "implementationLink": "src/support/peeker.js#L30"
           },
           {
             "method": "next()",
@@ -624,8 +624,8 @@
             "description": "Gets the next item in the collection of files or folders. Throws an exception if no items\nremain.",
             "returnType": "File",
             "returnDescription": "The next item in the collection.",
-            "gas-fakes status": "not started",
-            "implementationLink": null
+            "gas-fakes status": "completed",
+            "implementationLink": "src/support/peeker.js#L38"
           }
         ]
       },
@@ -690,7 +690,7 @@
             "returnType": "FileIterator",
             "returnDescription": "A collection of files that remained in a previous iterator when the continuation token\n    was generated.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L155"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L196"
           },
           {
             "method": "continueFolderIterator(String)",
@@ -699,7 +699,7 @@
             "returnType": "FolderIterator",
             "returnDescription": "A collection of folders that remained in a previous iterator when the continuation\n    token was generated.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L159"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L200"
           },
           {
             "method": "createFile(BlobSource)",
@@ -708,7 +708,7 @@
             "returnType": "File",
             "returnDescription": "The new file.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L128"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L166"
           },
           {
             "method": "createFile(String,String)",
@@ -717,7 +717,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L128"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L166"
           },
           {
             "method": "createFile(String,String,String)",
@@ -726,7 +726,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L128"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L166"
           },
           {
             "method": "createFolder(String)",
@@ -735,7 +735,7 @@
             "returnType": "Folder",
             "returnDescription": "The new folder.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L135"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L173"
           },
           {
             "method": "createShortcut(String)",
@@ -744,7 +744,7 @@
             "returnType": "File",
             "returnDescription": "The new shortcut.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L139"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L177"
           },
           {
             "method": "createShortcutForTargetIdAndResourceKey(String,String)",
@@ -753,7 +753,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L143"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L181"
           },
           {
             "method": "enforceSingleParent(Boolean)",
@@ -762,7 +762,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L197"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L238"
           },
           {
             "method": "getFileById(String)",
@@ -771,7 +771,7 @@
             "returnType": "File",
             "returnDescription": "The file with the given ID.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L57"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L92"
           },
           {
             "method": "getFileByIdAndResourceKey(String,String)",
@@ -780,7 +780,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L151"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L192"
           },
           {
             "method": "getFiles()",
@@ -789,7 +789,7 @@
             "returnType": "FileIterator",
             "returnDescription": "A collection of all files in the user's Drive.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L77"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L116"
           },
           {
             "method": "getFilesByName(String)",
@@ -798,7 +798,7 @@
             "returnType": "FileIterator",
             "returnDescription": "A collection of all files in the user's Drive that have the given name.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L103"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L142"
           },
           {
             "method": "getFilesByType(String)",
@@ -807,7 +807,7 @@
             "returnType": "FileIterator",
             "returnDescription": "A collection of all files in the user's Drive that have the given MIME\n    type.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L120"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L159"
           },
           {
             "method": "getFolderById(String)",
@@ -816,7 +816,7 @@
             "returnType": "Folder",
             "returnDescription": "The folder with the given ID.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L65"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L102"
           },
           {
             "method": "getFolderByIdAndResourceKey(String,String)",
@@ -825,7 +825,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L147"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L188"
           },
           {
             "method": "getFolders()",
@@ -834,7 +834,7 @@
             "returnType": "FolderIterator",
             "returnDescription": "A collection of all folders in the user's Drive.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L85"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L124"
           },
           {
             "method": "getFoldersByName(String)",
@@ -843,7 +843,7 @@
             "returnType": "FolderIterator",
             "returnDescription": "A collection of all folders in the user's Drive that have the given name.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L94"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L133"
           },
           {
             "method": "getRootFolder()",
@@ -852,7 +852,7 @@
             "returnType": "Folder",
             "returnDescription": "The root folder of the user's Drive.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L38"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L43"
           },
           {
             "method": "getStorageLimit()",
@@ -861,7 +861,7 @@
             "returnType": "Integer",
             "returnDescription": "The number of bytes the user is allowed to store in Drive.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L179"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L220"
           },
           {
             "method": "getStorageUsed()",
@@ -870,7 +870,7 @@
             "returnType": "Integer",
             "returnDescription": "The number of bytes the user is currently storing in Drive.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L188"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L229"
           },
           {
             "method": "getTrashedFiles()",
@@ -879,7 +879,7 @@
             "returnType": "FileIterator",
             "returnDescription": "A collection of files in the trash.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L163"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L204"
           },
           {
             "method": "getTrashedFolders()",
@@ -888,7 +888,7 @@
             "returnType": "FolderIterator",
             "returnDescription": "A collection of folders in the trash.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L171"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L212"
           },
           {
             "method": "searchFiles(String)",
@@ -897,7 +897,7 @@
             "returnType": "FileIterator",
             "returnDescription": "A collection of all files in the user's Drive that match the search\n    criteria.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L107"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L146"
           },
           {
             "method": "searchFolders(String)",
@@ -906,7 +906,7 @@
             "returnType": "FolderIterator",
             "returnDescription": "A collection of all folders in the user's Drive that match the search\n    criteria.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedriveapp.js#L111"
+            "implementationLink": "src/services/driveapp/fakedriveapp.js#L150"
           }
         ]
       },
@@ -987,7 +987,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L589"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L673"
           },
           {
             "method": "addCommenter(User)",
@@ -996,7 +996,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L589"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L673"
           },
           {
             "method": "addCommenters(String)",
@@ -1005,7 +1005,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L596"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L680"
           },
           {
             "method": "addEditor(String)",
@@ -1014,7 +1014,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L568"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L652"
           },
           {
             "method": "addEditor(User)",
@@ -1023,7 +1023,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L568"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L652"
           },
           {
             "method": "addEditors(String)",
@@ -1032,7 +1032,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L582"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L666"
           },
           {
             "method": "addViewer(String)",
@@ -1041,7 +1041,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L554"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L638"
           },
           {
             "method": "addViewer(User)",
@@ -1050,7 +1050,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L554"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L638"
           },
           {
             "method": "addViewers(String)",
@@ -1059,7 +1059,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L547"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L631"
           },
           {
             "method": "getAccess(String)",
@@ -1068,7 +1068,7 @@
             "returnType": "Permission",
             "returnDescription": "The permissions granted to the user.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L503"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L569"
           },
           {
             "method": "getAccess(User)",
@@ -1077,7 +1077,7 @@
             "returnType": "Permission",
             "returnDescription": "The permissions granted to the user.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L503"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L569"
           },
           {
             "method": "getAs(String)",
@@ -1104,7 +1104,7 @@
             "returnType": "Date",
             "returnDescription": "the date the File was created",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L178"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L195"
           },
           {
             "method": "getDescription()",
@@ -1113,7 +1113,7 @@
             "returnType": "String",
             "returnDescription": "the description for the File",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L172"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L189"
           },
           {
             "method": "getDownloadUrl()",
@@ -1131,7 +1131,7 @@
             "returnType": "User[]",
             "returnDescription": "If the user has edit access for this File, returns the list of\n    editors. If the user doesn't have edit access, returns an empty array.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L220"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L241"
           },
           {
             "method": "getId()",
@@ -1140,7 +1140,7 @@
             "returnType": "String",
             "returnDescription": "the ID of the File",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L148"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L165"
           },
           {
             "method": "getLastUpdated()",
@@ -1149,7 +1149,7 @@
             "returnType": "Date",
             "returnDescription": "the date the File was last updated",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L168"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L185"
           },
           {
             "method": "getMimeType()",
@@ -1157,8 +1157,8 @@
             "description": "Gets the MIME type of the file.",
             "returnType": "String",
             "returnDescription": "The MIME type of the file.",
-            "gas-fakes status": "not started",
-            "implementationLink": null
+            "gas-fakes status": "completed",
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L257"
           },
           {
             "method": "getName()",
@@ -1167,7 +1167,7 @@
             "returnType": "String",
             "returnDescription": "the name of the File",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L156"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L173"
           },
           {
             "method": "getOwner()",
@@ -1176,7 +1176,7 @@
             "returnType": "User",
             "returnDescription": "The file owner.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L201"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L219"
           },
           {
             "method": "getParents()",
@@ -1185,7 +1185,7 @@
             "returnType": "FolderIterator",
             "returnDescription": "a collection of folders that are immediate parents of the File",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L192"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L210"
           },
           {
             "method": "getResourceKey()",
@@ -1194,7 +1194,7 @@
             "returnType": "String",
             "returnDescription": "The resource key of the File.",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L490"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L553"
           },
           {
             "method": "getSecurityUpdateEligible()",
@@ -1203,7 +1203,7 @@
             "returnType": "Boolean",
             "returnDescription": "Whether the resource key requirement can be applied for the File.",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L494"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L557"
           },
           {
             "method": "getSecurityUpdateEnabled()",
@@ -1212,7 +1212,7 @@
             "returnType": "Boolean",
             "returnDescription": "Whether the resource key requirement is enabled for this File.",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L497"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L561"
           },
           {
             "method": "getSharingAccess()",
@@ -1221,7 +1221,7 @@
             "returnType": "Access",
             "returnDescription": "which class of users can access the File",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L461"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L521"
           },
           {
             "method": "getSharingPermission()",
@@ -1230,7 +1230,7 @@
             "returnType": "Permission",
             "returnDescription": "the permissions granted to users who can access the File",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L432"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L492"
           },
           {
             "method": "getSize()",
@@ -1239,7 +1239,7 @@
             "returnType": "Integer",
             "returnDescription": "the number of bytes used to store the File in Drive",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L181"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L199"
           },
           {
             "method": "getTargetId()",
@@ -1284,7 +1284,7 @@
             "returnType": "String",
             "returnDescription": "the URL that can be used to view this File in a Google App like\n    Drive or Docs",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L228"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L249"
           },
           {
             "method": "getViewers()",
@@ -1293,7 +1293,7 @@
             "returnType": "User[]",
             "returnDescription": "If the user has edit access for this File, returns the list of\n    viewers and commenters. If the user doesn't have edit access, returns an empty array.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L212"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L233"
           },
           {
             "method": "isShareableByEditors()",
@@ -1302,7 +1302,7 @@
             "returnType": "Boolean",
             "returnDescription": "true if users with edit permissions are allowed to share with other users or\n    change the permissions; false if not.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L378"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L428"
           },
           {
             "method": "isStarred()",
@@ -1311,7 +1311,7 @@
             "returnType": "Boolean",
             "returnDescription": "true if the File is starred in the user's Drive; false if not",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L160"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L177"
           },
           {
             "method": "isTrashed()",
@@ -1320,7 +1320,7 @@
             "returnType": "Boolean",
             "returnDescription": "true if the File is in the trash of the user's Drive;\n    false if not",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L164"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L181"
           },
           {
             "method": "makeCopy()",
@@ -1365,7 +1365,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L237"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L266"
           },
           {
             "method": "removeCommenter(String)",
@@ -1374,7 +1374,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L603"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L687"
           },
           {
             "method": "removeCommenter(User)",
@@ -1383,7 +1383,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L603"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L687"
           },
           {
             "method": "removeEditor(String)",
@@ -1392,7 +1392,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L561"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L645"
           },
           {
             "method": "removeEditor(User)",
@@ -1401,7 +1401,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L561"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L645"
           },
           {
             "method": "removeViewer(String)",
@@ -1410,7 +1410,7 @@
             "returnType": "File",
             "returnDescription": "This File for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L575"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L659"
           },
           {
             "method": "removeViewer(User)",
@@ -1419,7 +1419,7 @@
             "returnType": "File",
             "returnDescription": "This File for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L575"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L659"
           },
           {
             "method": "revokePermissions(String)",
@@ -1428,7 +1428,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L518"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L589"
           },
           {
             "method": "revokePermissions(User)",
@@ -1437,7 +1437,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L518"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L589"
           },
           {
             "method": "setContent(String)",
@@ -1455,7 +1455,7 @@
             "returnType": "File",
             "returnDescription": "this File, for chaining",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L275"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L307"
           },
           {
             "method": "setName(String)",
@@ -1464,7 +1464,7 @@
             "returnType": "File",
             "returnDescription": "this File, for chaining",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L283"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L315"
           },
           {
             "method": "setOwner(String)",
@@ -1473,7 +1473,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L535"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L611"
           },
           {
             "method": "setOwner(User)",
@@ -1482,7 +1482,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L535"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L611"
           },
           {
             "method": "setSecurityUpdateEnabled(Boolean)",
@@ -1491,7 +1491,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L500"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L565"
           },
           {
             "method": "setShareableByEditors(Boolean)",
@@ -1500,7 +1500,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L292"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L324"
           },
           {
             "method": "setSharing(Access,Permission)",
@@ -1509,7 +1509,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L302"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L334"
           },
           {
             "method": "setStarred(Boolean)",
@@ -1518,7 +1518,7 @@
             "returnType": "File",
             "returnDescription": "this File, for chaining",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L387"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L437"
           },
           {
             "method": "setTrashed(Boolean)",
@@ -1527,7 +1527,7 @@
             "returnType": "File",
             "returnDescription": "this File, for chaining",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L396"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L446"
           }
         ]
       }
@@ -1711,7 +1711,7 @@
             "returnType": "User",
             "returnDescription": "the current user",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/session/fakesession.js#L12"
+            "implementationLink": "src/services/session/fakesession.js#L26"
           },
           {
             "method": "getActiveUserLocale()",
@@ -1720,7 +1720,7 @@
             "returnType": "String",
             "returnDescription": "a string that represents the user's language setting",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/session/fakesession.js#L28"
+            "implementationLink": "src/services/session/fakesession.js#L42"
           },
           {
             "method": "getEffectiveUser()",
@@ -1729,7 +1729,7 @@
             "returnType": "User",
             "returnDescription": "the user under whose authority the script is running",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/session/fakesession.js#L22"
+            "implementationLink": "src/services/session/fakesession.js#L36"
           },
           {
             "method": "getScriptTimeZone()",
@@ -1738,7 +1738,7 @@
             "returnType": "String",
             "returnDescription": "the time zone of the script",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/session/fakesession.js#L50"
+            "implementationLink": "src/services/session/fakesession.js#L64"
           },
           {
             "method": "getTemporaryActiveUserKey()",
@@ -1747,7 +1747,7 @@
             "returnType": "String",
             "returnDescription": "the temporary active user key",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/session/fakesession.js#L58"
+            "implementationLink": "src/services/session/fakesession.js#L72"
           }
         ]
       },
@@ -1762,256 +1762,256 @@
             "description": "Representation of MIME type for a Google Apps Script project.",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L17"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "GOOGLE_DRAWINGS",
             "description": "Representation of MIME type for a Google Drawings file.",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L19"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "GOOGLE_DOCS",
             "description": "Representation of MIME type for a Google Docs file.",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L18"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "GOOGLE_FORMS",
             "description": "Representation of MIME type for a Google Forms file.",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L20"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "GOOGLE_SHEETS",
             "description": "Representation of MIME type for a Google Sheets file.",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L21"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "GOOGLE_SITES",
             "description": "Representation of MIME type for a Google Sites file.",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L22"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "GOOGLE_SLIDES",
             "description": "Representation of MIME type for a Google Slides file.",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L23"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "FOLDER",
             "description": "Representation of MIME type for a Google Drive folder.",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L15"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "SHORTCUT",
             "description": "Representation of MIME type for a Google Drive shortcut.",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L41"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "BMP",
             "description": "Representation of MIME type for a BMP image file (typically .bmp).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L12"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "GIF",
             "description": "Representation of MIME type for a GIF image file (typically .gif).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L16"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "JPEG",
             "description": "Representation of MIME type for a JPEG image file (typically .jpg).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L26"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "PNG",
             "description": "Representation of MIME type for a PNG image file (typically .png).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L39"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "SVG",
             "description": "Representation of MIME type for an SVG image file (typically .svg).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L42"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "PDF",
             "description": "Representation of MIME type for a PDF file (typically .pdf).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L37"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "CSS",
             "description": "Representation of MIME type for a CSS text file (typically .css).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L13"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "CSV",
             "description": "Representation of MIME type for a CSV text file (typically .csv).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L14"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "HTML",
             "description": "Representation of MIME type for an HTML text file (typically .html).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L24"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "JAVASCRIPT",
             "description": "Representation of MIME type for a JavaScript text file (typically .js).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L25"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "PLAIN_TEXT",
             "description": "Representation of MIME type for a plain text file (typically .txt).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L38"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "RTF",
             "description": "Representation of MIME type for a rich text file (typically .rtf).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L40"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "OPENDOCUMENT_GRAPHICS",
             "description": "Representation of MIME type for an OpenDocument graphics file (typically .odg).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L33"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "OPENDOCUMENT_PRESENTATION",
             "description": "Representation of MIME type for an OpenDocument presentation file (typically .odp).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L34"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "OPENDOCUMENT_SPREADSHEET",
             "description": "Representation of MIME type for an OpenDocument spreadsheet file (typically .ods).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L35"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "OPENDOCUMENT_TEXT",
             "description": "Representation of MIME type for an OpenDocument word-processing file (typically .odt).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L36"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "MICROSOFT_EXCEL",
             "description": "Representation of MIME type for a Microsoft Excel spreadsheet file (typically .xlsx).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L27"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "MICROSOFT_EXCEL_LEGACY",
             "description": "Representation of MIME type for a Microsoft Excel legacy file (typically .xls).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L28"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "MICROSOFT_POWERPOINT",
             "description": "Representation of MIME type for a Microsoft PowerPoint presentation file (typically .pptx).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L29"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "MICROSOFT_POWERPOINT_LEGACY",
             "description": "Representation of MIME type for a Microsoft PowerPoint legacy file (typically .ppt).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L30"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "MICROSOFT_WORD",
             "description": "Representation of MIME type for a Microsoft Word document file (typically .docx).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L31"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "MICROSOFT_WORD_LEGACY",
             "description": "Representation of MIME type for a Microsoft Word legacy file (typically .doc).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L32"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           },
           {
             "method": "ZIP",
             "description": "Representation of MIME type for a ZIP archive file (typically .zip).",
             "returnType": "",
             "returnDescription": "",
-            "gas-fakes status": "completed",
-            "implementationLink": "src/services/mimetype/fakemimetype.js#L43"
+            "gas-fakes status": "not started",
+            "implementationLink": null
           }
         ]
       },
@@ -12564,7 +12564,7 @@
             "returnType": "Cache|null",
             "returnDescription": "A document cache instance, or null if there is no containing document.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/stores/fakestores.js#L158"
+            "implementationLink": "src/services/stores/fakestores.js#L161"
           },
           {
             "method": "getScriptCache()",
@@ -12573,7 +12573,7 @@
             "returnType": "Cache",
             "returnDescription": "A script cache instance.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/stores/fakestores.js#L176"
+            "implementationLink": "src/services/stores/fakestores.js#L179"
           },
           {
             "method": "getUserCache()",
@@ -12582,7 +12582,7 @@
             "returnType": "Cache",
             "returnDescription": "A user cache instance.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/stores/fakestores.js#L168"
+            "implementationLink": "src/services/stores/fakestores.js#L171"
           }
         ]
       },
@@ -12599,7 +12599,7 @@
             "returnType": "String|null",
             "returnDescription": "The cached value, or null if none was found.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/stores/fakestores.js#L372"
+            "implementationLink": "src/services/stores/fakestores.js#L375"
           },
           {
             "method": "getAll(String)",
@@ -12608,7 +12608,7 @@
             "returnType": "Object",
             "returnDescription": "A JavaScript Object containing the key/value pairs for all keys found in the cache.",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/stores/fakestores.js#L339"
+            "implementationLink": "src/services/stores/fakestores.js#L342"
           },
           {
             "method": "put(String,String)",
@@ -12617,7 +12617,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/stores/fakestores.js#L350"
+            "implementationLink": "src/services/stores/fakestores.js#L353"
           },
           {
             "method": "put(String,String,Integer)",
@@ -12626,7 +12626,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/stores/fakestores.js#L350"
+            "implementationLink": "src/services/stores/fakestores.js#L353"
           },
           {
             "method": "putAll(Object)",
@@ -12635,7 +12635,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/stores/fakestores.js#L355"
+            "implementationLink": "src/services/stores/fakestores.js#L358"
           },
           {
             "method": "putAll(Object,Integer)",
@@ -12644,7 +12644,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/stores/fakestores.js#L355"
+            "implementationLink": "src/services/stores/fakestores.js#L358"
           },
           {
             "method": "remove(String)",
@@ -12653,7 +12653,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/stores/fakestores.js#L364"
+            "implementationLink": "src/services/stores/fakestores.js#L367"
           },
           {
             "method": "removeAll(String)",
@@ -12662,7 +12662,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/stores/fakestores.js#L369"
+            "implementationLink": "src/services/stores/fakestores.js#L372"
           }
         ]
       }
@@ -22315,7 +22315,7 @@
             "returnType": "Properties",
             "returnDescription": "A property store for this script only that all users of the current document can\n    access, or null if the script is not either an add-on or bound to a Google\n    Workspace file.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/stores/fakestores.js#L121"
+            "implementationLink": "src/services/stores/fakestores.js#L124"
           },
           {
             "method": "getScriptProperties()",
@@ -22324,7 +22324,7 @@
             "returnType": "Properties",
             "returnDescription": "A property store that all users of the script can access.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/stores/fakestores.js#L139"
+            "implementationLink": "src/services/stores/fakestores.js#L142"
           },
           {
             "method": "getUserProperties()",
@@ -22333,7 +22333,7 @@
             "returnType": "Properties",
             "returnDescription": "A property store that only the current or effective user of the script can access.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/stores/fakestores.js#L131"
+            "implementationLink": "src/services/stores/fakestores.js#L134"
           }
         ]
       },
@@ -22350,7 +22350,7 @@
             "returnType": "Properties",
             "returnDescription": "this Properties store, for chaining",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/stores/fakestores.js#L286"
+            "implementationLink": "src/services/stores/fakestores.js#L289"
           },
           {
             "method": "deleteProperty(String)",
@@ -22359,7 +22359,7 @@
             "returnType": "Properties",
             "returnDescription": "this Properties store, for chaining",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/stores/fakestores.js#L294"
+            "implementationLink": "src/services/stores/fakestores.js#L297"
           },
           {
             "method": "getKeys()",
@@ -22368,7 +22368,7 @@
             "returnType": "String[]",
             "returnDescription": "an array of all keys in the current Properties store",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/stores/fakestores.js#L298"
+            "implementationLink": "src/services/stores/fakestores.js#L301"
           },
           {
             "method": "getProperties()",
@@ -22377,7 +22377,7 @@
             "returnType": "Object",
             "returnDescription": "a copy of all key-value pairs in the current Properties store",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/stores/fakestores.js#L301"
+            "implementationLink": "src/services/stores/fakestores.js#L304"
           },
           {
             "method": "getProperty(String)",
@@ -22386,7 +22386,7 @@
             "returnType": "String",
             "returnDescription": "the value associated with the given key in the current Properties store",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/stores/fakestores.js#L309"
+            "implementationLink": "src/services/stores/fakestores.js#L312"
           },
           {
             "method": "setProperties(Object)",
@@ -22395,7 +22395,7 @@
             "returnType": "Properties",
             "returnDescription": "this Properties store, for chaining",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/stores/fakestores.js#L314"
+            "implementationLink": "src/services/stores/fakestores.js#L317"
           },
           {
             "method": "setProperties(Object,Boolean)",
@@ -22404,7 +22404,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "in progress",
-            "implementationLink": "src/services/stores/fakestores.js#L314"
+            "implementationLink": "src/services/stores/fakestores.js#L317"
           },
           {
             "method": "setProperty(String,String)",
@@ -22413,7 +22413,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/stores/fakestores.js#L323"
+            "implementationLink": "src/services/stores/fakestores.js#L326"
           }
         ]
       },
@@ -22735,7 +22735,7 @@
             "returnType": "String",
             "returnDescription": "A string based on the template, which can be evaluated.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/html/htmltemplate.js#L54"
+            "implementationLink": "src/services/html/htmltemplate.js#L48"
           },
           {
             "method": "getCodeWithComments()",
@@ -22744,7 +22744,7 @@
             "returnType": "String",
             "returnDescription": "A string based on the template, which can be evaluated.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/html/htmltemplate.js#L58"
+            "implementationLink": "src/services/html/htmltemplate.js#L52"
           },
           {
             "method": "getRawContent()",
@@ -22753,7 +22753,7 @@
             "returnType": "String",
             "returnDescription": "The template's raw content.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/html/htmltemplate.js#L50"
+            "implementationLink": "src/services/html/htmltemplate.js#L44"
           }
         ]
       },
@@ -42654,7 +42654,7 @@
             "returnType": "",
             "returnDescription": "",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/utilities/fakeutilities.js#L563"
+            "implementationLink": "src/services/utilities/fakeutilities.js#L515"
           },
           {
             "method": "sleep(Integer)",

@@ -1,4 +1,3 @@
-
 import '@mcpher/gas-fakes'
 import { wrapupTest } from './testassist.js';
 import is from '@sindresorhus/is';
@@ -69,6 +68,40 @@ export const testDriveNew = (pack) => {
     file.removeCommenter(commenterEmail)
     const viewersAfter = file.getViewers().map(u => u.getEmail())
     t.false(viewersAfter.includes(commenterEmail))
+  })
+
+  unit.section('File and Folder new methods: resource key and security update', t => {
+    const file = DriveApp.createFile('sec-update-test.txt', 'content')
+    toTrash.push(file)
+
+    const resourceKey = file.getResourceKey()
+    t.true(is.null(resourceKey) || is.string(resourceKey))
+
+    const eligible = file.getSecurityUpdateEligible()
+    t.true(is.boolean(eligible))
+
+    const initialEnabled = file.getSecurityUpdateEnabled()
+    t.true(is.boolean(initialEnabled))
+
+    const chainedFile = file.setSecurityUpdateEnabled(initialEnabled)
+    t.is(chainedFile.getId(), file.getId())
+    t.is(file.getSecurityUpdateEnabled(), initialEnabled)
+
+    const folder = DriveApp.createFolder('sec-update-test-folder')
+    toTrash.push(folder)
+
+    const folderKey = folder.getResourceKey()
+    t.true(is.null(folderKey) || is.string(folderKey))
+
+    const folderEligible = folder.getSecurityUpdateEligible()
+    t.true(is.boolean(folderEligible))
+
+    const folderInitialEnabled = folder.getSecurityUpdateEnabled()
+    t.true(is.boolean(folderInitialEnabled))
+
+    const chainedFolder = folder.setSecurityUpdateEnabled(folderInitialEnabled)
+    t.is(chainedFolder.getId(), folder.getId())
+    t.is(folder.getSecurityUpdateEnabled(), folderInitialEnabled)
   })
 
   unit.section('File new methods: getAs', t => {

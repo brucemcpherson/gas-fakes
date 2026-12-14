@@ -37,7 +37,6 @@ class Peeker {
    */
   next () {
     if (!this.hasNext()) {
-      // TODO find out what driveapp does
       throw new Error ('iterator is exhausted - there is no more')
     }
     // instead of returning the next, we return the prepeeked next

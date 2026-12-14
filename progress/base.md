@@ -102,11 +102,11 @@ The Session class provides access to session information, such as the user's ema
 
 | Method | Description | Return Type | Return Description | Status | Implementation |
 |--- |--- |--- |--- |--- |--- |
-| [getActiveUser()](https://developers.google.com/apps-script/reference/base/session#getActiveUser()) | Gets information about the current user. If security policies do not allow access to the user's identity, User.getEmail() returns a blank string. The circumstances in which the email address is available vary: for example, the user's email address is not available in any context that allows a script to run without that user's authorization, like a simple onOpen(e) or onEdit(e) trigger, a custom function in Google Sheets, or a web app deployed to "execute as me" (that is, authorized by the developer instead of the user). However, these restrictions generally do not apply if the developer runs the script themselves or belongs to the same Google Workspace domain as the user. | [User](#class-user) | the current user | completed | [link](../src/services/session/fakesession.js#L12) |
-| [getActiveUserLocale()](https://developers.google.com/apps-script/reference/base/session#getActiveUserLocale()) | Gets the language setting of the current user as a string—for example, en for English. | String | a string that represents the user's language setting | completed | [link](../src/services/session/fakesession.js#L28) |
-| [getEffectiveUser()](https://developers.google.com/apps-script/reference/base/session#getEffectiveUser()) | Gets information about the user under whose authority the script is running. If the script is a web app set to "execute as me" (the developer), this returns the developer's user account. If the script is running under an installable trigger, this returns the account of the user who created the trigger. In most other scenarios, this returns the same account as getActiveUser(). | [User](#class-user) | the user under whose authority the script is running | completed | [link](../src/services/session/fakesession.js#L22) |
-| [getScriptTimeZone()](https://developers.google.com/apps-script/reference/base/session#getScriptTimeZone()) | Gets the time zone of the script. New scripts default to the owner's time zone, but the script's time zone can be changed by clicking File > Project properties in the script editor. Note that spreadsheets have a separate time zone, which can be changed by clicking File > Spreadsheet settings in Google Sheets. Spreadsheet time zones that differ from the script time zone are a frequent source of scripting bugs. | String | the time zone of the script | completed | [link](../src/services/session/fakesession.js#L50) |
-| [getTemporaryActiveUserKey()](https://developers.google.com/apps-script/reference/base/session#getTemporaryActiveUserKey()) | Gets a temporary key that is unique to the active user but does not reveal the user identity. The temporary key rotates every 30 days and is unique to the script. | String | the temporary active user key | completed | [link](../src/services/session/fakesession.js#L58) |
+| [getActiveUser()](https://developers.google.com/apps-script/reference/base/session#getActiveUser()) | Gets information about the current user. If security policies do not allow access to the user's identity, User.getEmail() returns a blank string. The circumstances in which the email address is available vary: for example, the user's email address is not available in any context that allows a script to run without that user's authorization, like a simple onOpen(e) or onEdit(e) trigger, a custom function in Google Sheets, or a web app deployed to "execute as me" (that is, authorized by the developer instead of the user). However, these restrictions generally do not apply if the developer runs the script themselves or belongs to the same Google Workspace domain as the user. | [User](#class-user) | the current user | completed | [link](../src/services/session/fakesession.js#L26) |
+| [getActiveUserLocale()](https://developers.google.com/apps-script/reference/base/session#getActiveUserLocale()) | Gets the language setting of the current user as a string—for example, en for English. | String | a string that represents the user's language setting | completed | [link](../src/services/session/fakesession.js#L42) |
+| [getEffectiveUser()](https://developers.google.com/apps-script/reference/base/session#getEffectiveUser()) | Gets information about the user under whose authority the script is running. If the script is a web app set to "execute as me" (the developer), this returns the developer's user account. If the script is running under an installable trigger, this returns the account of the user who created the trigger. In most other scenarios, this returns the same account as getActiveUser(). | [User](#class-user) | the user under whose authority the script is running | completed | [link](../src/services/session/fakesession.js#L36) |
+| [getScriptTimeZone()](https://developers.google.com/apps-script/reference/base/session#getScriptTimeZone()) | Gets the time zone of the script. New scripts default to the owner's time zone, but the script's time zone can be changed by clicking File > Project properties in the script editor. Note that spreadsheets have a separate time zone, which can be changed by clicking File > Spreadsheet settings in Google Sheets. Spreadsheet time zones that differ from the script time zone are a frequent source of scripting bugs. | String | the time zone of the script | completed | [link](../src/services/session/fakesession.js#L64) |
+| [getTemporaryActiveUserKey()](https://developers.google.com/apps-script/reference/base/session#getTemporaryActiveUserKey()) | Gets a temporary key that is unique to the active user but does not reveal the user identity. The temporary key rotates every 30 days and is unique to the script. | String | the temporary active user key | completed | [link](../src/services/session/fakesession.js#L72) |
 
 ## Class: [Ui](https://developers.google.com/apps-script/reference/base/ui)
 
@@ -173,38 +173,38 @@ An enumeration that provides access to MIME-type declarations without typing the
 
 | Property | Description | Status | Implementation |
 |--- |--- |--- |--- |
-| BMP | Representation of MIME type for a BMP image file (typically .bmp). | completed | [link](../src/services/mimetype/fakemimetype.js#L12) |
-| CSS | Representation of MIME type for a CSS text file (typically .css). | completed | [link](../src/services/mimetype/fakemimetype.js#L13) |
-| CSV | Representation of MIME type for a CSV text file (typically .csv). | completed | [link](../src/services/mimetype/fakemimetype.js#L14) |
-| FOLDER | Representation of MIME type for a Google Drive folder. | completed | [link](../src/services/mimetype/fakemimetype.js#L15) |
-| GIF | Representation of MIME type for a GIF image file (typically .gif). | completed | [link](../src/services/mimetype/fakemimetype.js#L16) |
-| GOOGLE_APPS_SCRIPT | Representation of MIME type for a Google Apps Script project. | completed | [link](../src/services/mimetype/fakemimetype.js#L17) |
-| GOOGLE_DOCS | Representation of MIME type for a Google Docs file. | completed | [link](../src/services/mimetype/fakemimetype.js#L18) |
-| GOOGLE_DRAWINGS | Representation of MIME type for a Google Drawings file. | completed | [link](../src/services/mimetype/fakemimetype.js#L19) |
-| GOOGLE_FORMS | Representation of MIME type for a Google Forms file. | completed | [link](../src/services/mimetype/fakemimetype.js#L20) |
-| GOOGLE_SHEETS | Representation of MIME type for a Google Sheets file. | completed | [link](../src/services/mimetype/fakemimetype.js#L21) |
-| GOOGLE_SITES | Representation of MIME type for a Google Sites file. | completed | [link](../src/services/mimetype/fakemimetype.js#L22) |
-| GOOGLE_SLIDES | Representation of MIME type for a Google Slides file. | completed | [link](../src/services/mimetype/fakemimetype.js#L23) |
-| HTML | Representation of MIME type for an HTML text file (typically .html). | completed | [link](../src/services/mimetype/fakemimetype.js#L24) |
-| JAVASCRIPT | Representation of MIME type for a JavaScript text file (typically .js). | completed | [link](../src/services/mimetype/fakemimetype.js#L25) |
-| JPEG | Representation of MIME type for a JPEG image file (typically .jpg). | completed | [link](../src/services/mimetype/fakemimetype.js#L26) |
-| MICROSOFT_EXCEL | Representation of MIME type for a Microsoft Excel spreadsheet file (typically .xlsx). | completed | [link](../src/services/mimetype/fakemimetype.js#L27) |
-| MICROSOFT_EXCEL_LEGACY | Representation of MIME type for a Microsoft Excel legacy file (typically .xls). | completed | [link](../src/services/mimetype/fakemimetype.js#L28) |
-| MICROSOFT_POWERPOINT | Representation of MIME type for a Microsoft PowerPoint presentation file (typically .pptx). | completed | [link](../src/services/mimetype/fakemimetype.js#L29) |
-| MICROSOFT_POWERPOINT_LEGACY | Representation of MIME type for a Microsoft PowerPoint legacy file (typically .ppt). | completed | [link](../src/services/mimetype/fakemimetype.js#L30) |
-| MICROSOFT_WORD | Representation of MIME type for a Microsoft Word document file (typically .docx). | completed | [link](../src/services/mimetype/fakemimetype.js#L31) |
-| MICROSOFT_WORD_LEGACY | Representation of MIME type for a Microsoft Word legacy file (typically .doc). | completed | [link](../src/services/mimetype/fakemimetype.js#L32) |
-| OPENDOCUMENT_GRAPHICS | Representation of MIME type for an OpenDocument graphics file (typically .odg). | completed | [link](../src/services/mimetype/fakemimetype.js#L33) |
-| OPENDOCUMENT_PRESENTATION | Representation of MIME type for an OpenDocument presentation file (typically .odp). | completed | [link](../src/services/mimetype/fakemimetype.js#L34) |
-| OPENDOCUMENT_SPREADSHEET | Representation of MIME type for an OpenDocument spreadsheet file (typically .ods). | completed | [link](../src/services/mimetype/fakemimetype.js#L35) |
-| OPENDOCUMENT_TEXT | Representation of MIME type for an OpenDocument word-processing file (typically .odt). | completed | [link](../src/services/mimetype/fakemimetype.js#L36) |
-| PDF | Representation of MIME type for a PDF file (typically .pdf). | completed | [link](../src/services/mimetype/fakemimetype.js#L37) |
-| PLAIN_TEXT | Representation of MIME type for a plain text file (typically .txt). | completed | [link](../src/services/mimetype/fakemimetype.js#L38) |
-| PNG | Representation of MIME type for a PNG image file (typically .png). | completed | [link](../src/services/mimetype/fakemimetype.js#L39) |
-| RTF | Representation of MIME type for a rich text file (typically .rtf). | completed | [link](../src/services/mimetype/fakemimetype.js#L40) |
-| SHORTCUT | Representation of MIME type for a Google Drive shortcut. | completed | [link](../src/services/mimetype/fakemimetype.js#L41) |
-| SVG | Representation of MIME type for an SVG image file (typically .svg). | completed | [link](../src/services/mimetype/fakemimetype.js#L42) |
-| ZIP | Representation of MIME type for a ZIP archive file (typically .zip). | completed | [link](../src/services/mimetype/fakemimetype.js#L43) |
+| BMP | Representation of MIME type for a BMP image file (typically .bmp). | not started |  |
+| CSS | Representation of MIME type for a CSS text file (typically .css). | not started |  |
+| CSV | Representation of MIME type for a CSV text file (typically .csv). | not started |  |
+| FOLDER | Representation of MIME type for a Google Drive folder. | not started |  |
+| GIF | Representation of MIME type for a GIF image file (typically .gif). | not started |  |
+| GOOGLE_APPS_SCRIPT | Representation of MIME type for a Google Apps Script project. | not started |  |
+| GOOGLE_DOCS | Representation of MIME type for a Google Docs file. | not started |  |
+| GOOGLE_DRAWINGS | Representation of MIME type for a Google Drawings file. | not started |  |
+| GOOGLE_FORMS | Representation of MIME type for a Google Forms file. | not started |  |
+| GOOGLE_SHEETS | Representation of MIME type for a Google Sheets file. | not started |  |
+| GOOGLE_SITES | Representation of MIME type for a Google Sites file. | not started |  |
+| GOOGLE_SLIDES | Representation of MIME type for a Google Slides file. | not started |  |
+| HTML | Representation of MIME type for an HTML text file (typically .html). | not started |  |
+| JAVASCRIPT | Representation of MIME type for a JavaScript text file (typically .js). | not started |  |
+| JPEG | Representation of MIME type for a JPEG image file (typically .jpg). | not started |  |
+| MICROSOFT_EXCEL | Representation of MIME type for a Microsoft Excel spreadsheet file (typically .xlsx). | not started |  |
+| MICROSOFT_EXCEL_LEGACY | Representation of MIME type for a Microsoft Excel legacy file (typically .xls). | not started |  |
+| MICROSOFT_POWERPOINT | Representation of MIME type for a Microsoft PowerPoint presentation file (typically .pptx). | not started |  |
+| MICROSOFT_POWERPOINT_LEGACY | Representation of MIME type for a Microsoft PowerPoint legacy file (typically .ppt). | not started |  |
+| MICROSOFT_WORD | Representation of MIME type for a Microsoft Word document file (typically .docx). | not started |  |
+| MICROSOFT_WORD_LEGACY | Representation of MIME type for a Microsoft Word legacy file (typically .doc). | not started |  |
+| OPENDOCUMENT_GRAPHICS | Representation of MIME type for an OpenDocument graphics file (typically .odg). | not started |  |
+| OPENDOCUMENT_PRESENTATION | Representation of MIME type for an OpenDocument presentation file (typically .odp). | not started |  |
+| OPENDOCUMENT_SPREADSHEET | Representation of MIME type for an OpenDocument spreadsheet file (typically .ods). | not started |  |
+| OPENDOCUMENT_TEXT | Representation of MIME type for an OpenDocument word-processing file (typically .odt). | not started |  |
+| PDF | Representation of MIME type for a PDF file (typically .pdf). | not started |  |
+| PLAIN_TEXT | Representation of MIME type for a plain text file (typically .txt). | not started |  |
+| PNG | Representation of MIME type for a PNG image file (typically .png). | not started |  |
+| RTF | Representation of MIME type for a rich text file (typically .rtf). | not started |  |
+| SHORTCUT | Representation of MIME type for a Google Drive shortcut. | not started |  |
+| SVG | Representation of MIME type for an SVG image file (typically .svg). | not started |  |
+| ZIP | Representation of MIME type for a ZIP archive file (typically .zip). | not started |  |
 
 ## Enum: [Month](https://developers.google.com/apps-script/reference/base/month)
 

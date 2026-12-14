@@ -1,6 +1,7 @@
 import is from "@sindresorhus/is";
 import { _null } from "zod/v4/core";
 import { getPotentialBackends } from "./testfixes.js";
+import { getErrorStatus } from "../src/support/utils.js";
 
 let __mss = null;
 let __mdoc = null;
@@ -100,11 +101,7 @@ export const getSharedScriptStore = (kind) => {
   let store = PropertiesService[type]();
 
   if (!ScriptApp.isFake) {
-    // on live apps script we'll try to use a drop in
-    // if its not defined then they'll need to be set up manually over there
     const scriptStore = PropertiesService[type]();
-
-    // this will define whether it knows how to share properties
     const dope = scriptStore.getProperty("dropin_upstash_credentials");
     const crob = dope && JSON.parse(dope);
     if (crob) {
@@ -153,7 +150,6 @@ export const getJdbcBackends = (Jdbc, use) => {
 export const getJdbcConnection = (Jdbc, envConfig) => {
   const { url, user, password } = envConfig;
   if (url.startsWith("jdbc:google:")) {
-    // Apps Script requires getCloudSqlConnection for jdbc:google: backends
     return Jdbc.getCloudSqlConnection(url, user, password);
   } else {
     return Jdbc.getConnection(url, user, password);
@@ -183,21 +179,18 @@ export const wrapupTest = (func, trash = true) => {
   ) {
     func();
     cachePerformance();
-    // actually most of these should already have been trashed
 
-    if (trash){
+    if (trash) {
       ScriptApp.__behavior.trash();
     } else {
-      console.log ('...wrap is skippping sandbox trashing')
+      console.log("...wrap is skippping sandbox trashing");
     }
 
-    // Clear global state to prevent hangovers between sequential test suites
     __mss = null;
     __mdoc = null;
     __mfolder = null;
     __mcals.clear();
 
-    // Reset global platform back to default to avoid backend hangovers between test suites
     ScriptApp.__platform = "google";
 
     console.log("...its a wrap");
@@ -212,15 +205,63 @@ export const createTrashCollector = () => {
   return [];
 };
 
+const shouldTrashDriveFile = (file, platformLabel) => {
+  if (!file || typeof file.getId !== "function") return false;
+  const id = file.getId();
+  if (!id) return false;
+
+  const prevPlatform = ScriptApp.__platform;
+  try {
+    if (
+      ScriptApp.isFake &&
+      platformLabel &&
+      platformLabel !== "default" &&
+      platformLabel !== "live GAS"
+    ) {
+      ScriptApp.__platform = platformLabel;
+    }
+
+    let resolved = null;
+    try {
+      resolved = DriveApp.getFileById(id);
+    } catch (e) {
+      const es = getErrorStatus(e);
+      if (es === 404) return false;
+      try {
+        resolved = DriveApp.getFolderById(id);
+      } catch (ee) {
+        const es = getErrorStatus(ee);
+        if (es === 404) {
+          return false;
+        }
+        return false;
+      }
+    }
+
+    if (!resolved) return false;
+    if (typeof resolved.isTrashed === "function" && resolved.isTrashed()) {
+      return false;
+    }
+    return true;
+  } finally {
+    ScriptApp.__platform = prevPlatform;
+  }
+};
+
 export const trasher = (toTrash) => {
   const behavior = ScriptApp.isFake ? ScriptApp.__behavior : null;
   const originalMode = behavior ? behavior.sandboxMode : false;
   if (behavior) behavior.sandboxMode = false;
+  const seenIds = new Set();
 
   try {
     toTrash.forEach((item) => {
-      // For backwards compatibility with any remaining wrapped items
       const f = item && item.file ? item.file : item;
+      const itemId = f && typeof f.getId === "function" ? f.getId() : null;
+      if (itemId) {
+        if (seenIds.has(itemId)) return;
+        seenIds.add(itemId);
+      }
 
       if (f && typeof f.deleteCalendar === "function") {
         const platformLabel =
@@ -246,15 +287,15 @@ export const trasher = (toTrash) => {
             : ScriptApp.isFake
               ? ScriptApp.__platform || "default"
               : "live GAS";
+        if (!shouldTrashDriveFile(f, platformLabel)) {
+          return;
+        }
         console.log(`trashing temp file ${f.getId()} on ${platformLabel}`);
         try {
           f.setTrashed(true);
         } catch (e) {
-          // If already deleted by parent document cascade, suppress warning
-          if (
-            !e.message?.includes("404") &&
-            !e.message?.includes("Not Found")
-          ) {
+          const es = getErrorStatus(e);
+          if (es !== 404 && es !== 403) {
             console.log(
               "...warning:failed to trash file",
               f.getId(),
@@ -319,7 +360,6 @@ export const maketcal = (
 
   try {
     if (!cal) {
-      // Check if it exists in account (in case of restart)
       const existing = CalendarApp.getCalendarsByName(calName);
       if (existing.length > 0) {
         cal = existing[0];
@@ -353,12 +393,10 @@ export const maketcal = (
       __mcals.set(calName, cal);
     } else {
       try {
-        // Refresh reference
         cal = CalendarApp.getCalendarById(cal.getId());
         if (!cal) throw new Error("Calendar not found");
         reuse = true;
       } catch (e) {
-        // Recreate if it was deleted
         cal = CalendarApp.createCalendar(calName);
         __mcals.set(calName, cal);
         console.log(
@@ -375,15 +413,12 @@ export const maketcal = (
     if (behavior) behavior.sandboxMode = originalMode;
   }
 
-  // Ensure this calendar is accessible in sandbox mode
   if (behavior && cal) {
     behavior.addCalendarId(cal.getId(), true);
   }
 
-  // Register for cleanup
   if (toTrash && cal) {
     const id = cal.getId();
-    // Avoid duplicates in toTrash
     const exists = toTrash.some((item) => {
       const f = item && item.file ? item.file : item;
       return f && typeof f.getId === "function" && f.getId() === id;
@@ -410,14 +445,11 @@ export const maketdoc = (
   const folder = getTestFolder(fixes);
   const p = ScriptApp.__platform || "google";
   let reuse = false;
-  // because some test may have renamed it and drive/document service on Apps Script
-  // might not actually be in sync - doesnt actually happen on Node but we'll leave for consistency.
   if (forceNew || !__mdoc || __mdoc.getName() !== docName) {
     __mdoc = DocumentApp.create(docName);
     console.log("...created doc", __mdoc.getName(), __mdoc.getId(), "on", p);
     moveToTestFolder(__mdoc.getId());
 
-    // no need to do this as sandbox mode will take care of it
     if (fixes.CLEAN) {
       const id = __mdoc.getId();
       const exists = toTrash.some((f) => {
@@ -434,14 +466,12 @@ export const maketdoc = (
       }
     }
   } else {
-    // in case there had been a save and close some point
     __mdoc = DocumentApp.openById(__mdoc.getId());
     console.log("...re-opened doc", __mdoc.getName(), __mdoc.getId(), "on", p);
     if (ScriptApp.isFake) ScriptApp.__behavior.addFile(__mdoc.getId(), true);
     reuse = true;
   }
 
-  // A new document is already clear. Only clear if we are reusing an old one.
   if (clear && reuse) {
     const header = __mdoc.getHeader();
     if (header) header.removeFromParent();
@@ -449,10 +479,7 @@ export const maketdoc = (
     const footer = __mdoc.getFooter();
     if (footer) footer.removeFromParent();
 
-    // Workaround for live GAS bug where clear() fails on a document with only one paragraph.
     __mdoc.getBody().appendParagraph("");
-
-    // The clear() method in the fake environment also resets named styles.
     __mdoc.clear();
   }
   return {
@@ -462,7 +489,6 @@ export const maketdoc = (
   };
 };
 
-// to minimize the number of test sheets created we'll share this across all tests
 export const maketss = (
   sheetName,
   toTrash,
@@ -477,10 +503,8 @@ export const maketss = (
     moveToTestFolder(__mss.getId());
     console.log("...created ss", __mss.getName(), __mss.getId(), "on", p);
   } else {
-    // re-register with sandbox if it's a fake
     if (ScriptApp.isFake) ScriptApp.__behavior.addFile(__mss.getId(), true);
   }
-  // no need to do this as sandbox mode will take care of it
   if (fixes.CLEAN) {
     const id = __mss.getId();
     const exists = toTrash.some((f) => {
@@ -596,12 +620,11 @@ export const addDays = (date, daysToAdd = 1) => {
 
 export const zeroizeTime = (date) => {
   const year = date.getFullYear();
-  const month = date.getMonth(); // Month is 0-indexed
+  const month = date.getMonth();
   const day = date.getDate();
   return new Date(year, month, day, 0, 0, 0, 0);
 };
 
-// how many dimensions the values array has
 export const getDimensions = (v) => {
   let dims = 0;
   while (is.array(v)) {
@@ -611,7 +634,6 @@ export const getDimensions = (v) => {
   return dims;
 };
 
-// Make a gridrange from a range
 export const makeGridRange = (range) => {
   return {
     sheetId: range.getSheet().getSheetId(),
@@ -636,16 +658,13 @@ export const makeExtendedValue = (value) => {
     is.object(value) &&
     Reflect.has(value, "type")
   ) {
-    /// TODO
     const errorValue = Sheets.newErrorValue()
       .setType("REF")
       .setMessage("Invalid cell reference!");
     extendedValue.setErrorValue(errorValue);
-    //
     throw new Error("not implemented yet - setErrorValue");
   } else if (is.date(value)) {
     return ev.setNumberValue(dateToSerial(value));
-    // TODO we could consider setting a numberformat to type data as well
   } else {
     throw new Error(`Invalid type ${is(value)}`);
   }
@@ -655,8 +674,6 @@ export const dateToSerial = (date) => {
   if (!is.date(date)) {
     throw new Error(`dateToSerial is expecting a date but got ${is(date)}`);
   }
-  // these are held in a serial number like in Excel, rather than JavaScript epoch
-  // so the epoch is actually Dec 30 1899 rather than Jan 1 1970
   const epochCorrection = 2209161600000;
   const msPerDay = 24 * 60 * 60 * 1000;
   const adjustedMs = date.getTime() + epochCorrection;
@@ -698,24 +715,15 @@ export const arrMatchesRange = (range, arr, itemType) => {
   return true;
 };
 
-/**
- * Compares two values using Google Sheets' ascending sort logic.
- * @param {*} a first value to compare
- * @param {*} b second value to compare
- * @returns {number} a<b: -1, a===b: 0, a>b: 1
- */
 const compareMixedValues = (a, b) => {
   const isBlankA = a === null || a === undefined || a === "";
   const isBlankB = b === null || b === undefined || b === "";
 
-  // Handle blanks - always sorted to the top in this ascending comparator
   if (isBlankA && !isBlankB) return -1;
   if (!isBlankA && isBlankB) return 1;
   if (isBlankA && isBlankB) return 0;
 
-  // Get type priorities (lower number = sorts first)
   const getTypePriority = (val) => {
-    // Correct Google Sheets ascending priority
     if (typeof val === "number") return 1;
     if (typeof val === "string") return 2;
     if (typeof val === "boolean") return 3;
@@ -726,12 +734,10 @@ const compareMixedValues = (a, b) => {
   const priorityA = getTypePriority(a);
   const priorityB = getTypePriority(b);
 
-  // If different types, sort by type priority
   if (priorityA !== priorityB) {
     return priorityA < priorityB ? -1 : 1;
   }
 
-  // Same types - compare values
   if (typeof a === "number" && typeof b === "number") {
     return a - b;
   }
@@ -741,25 +747,14 @@ const compareMixedValues = (a, b) => {
       numeric: true,
     });
   }
-  /*
-  if (typeof a === 'boolean' && typeof b === 'boolean') {
-    return (a === b) ? 0 : (a ? 1 : -1); 
-  }
-*/
-  // *** THE FIX IS HERE (Explicit Boolean Comparison) ***
   if (typeof a === "boolean" && typeof b === "boolean") {
     if (a === b) return 0;
-    // In ascending sort, FALSE is less than TRUE.
     return a === false ? -1 : 1;
-    // OR: return (a ? 1 : 0) - (b ? 1 : 0); // TRUE is 1, FALSE is 0
   }
-  // *** END OF FIX ***
-
   if (a instanceof Date && b instanceof Date) {
     return a.getTime() - b.getTime();
   }
 
-  // Fallback for other types
   const strA = String(a);
   const strB = String(b);
   return strA.localeCompare(strB, undefined, { sensitivity: "base" });
@@ -784,15 +779,6 @@ export const sort2d = (spec, arr) => {
   });
 };
 
-/**
- * Prepares a 2D array by repeating a source array's values to fit within a target range's dimensions.
- * This mimics the repeating behavior of SpreadsheetApp.Range.copyValuesToRange when the target is larger than the source,
- * and ensures the result is at least the size of the source if the target is smaller.
- *
- * @param {any[][]} sourceValues - The source 2D array of values.
- * @param {FakeSheetRange} targetRange - The target Apps Script Range.
- * @returns {any[][]} A 2D array with the repeated values.
- */
 export const prepareTarget = (sourceValues, targetRange) => {
   if (!isRange(targetRange)) {
     throw new Error(`target must be a range - it's a ${is(targetRange)}`);
@@ -811,11 +797,9 @@ export const prepareTarget = (sourceValues, targetRange) => {
   const targetRows = targetRange.getNumRows();
   const targetCols = targetRange.getNumColumns();
 
-  // Calculate how many full times the source can be repeated within the target.
   const rowMultiplier = Math.floor(targetRows / sourceRows);
   const colMultiplier = Math.floor(targetCols / sourceCols);
 
-  // The final dimensions should be at least the source dimensions (multiplier of at least 1).
   const finalRows = Math.max(1, rowMultiplier) * sourceRows;
   const finalCols = Math.max(1, colMultiplier) * sourceCols;
 
@@ -883,7 +867,6 @@ export const docReport = (gasdoc, what = "\ndoc report") => {
   const doc = Docs.Documents.get(id, { includeTabsContent: true });
   console.log(JSON.stringify(doc));
   const content = doc.body.content;
-  // drop the section break
   const children = content.slice(1);
   what += ` -children:${children.length}`;
   console.log(what);
@@ -917,20 +900,15 @@ export const docReport = (gasdoc, what = "\ndoc report") => {
     gasdoc: DocumentApp.openById(id),
   };
 };
-// The custom replacer function
 const getCircularReplacer = () => {
-  const seen = new WeakSet(); // Use WeakSet to avoid memory leaks
+  const seen = new WeakSet();
   return (key, value) => {
-    // If the value is an object and not null
     if (typeof value === "object" && value !== null) {
-      // If we have already seen this object, it's a circular reference
       if (seen.has(value)) {
-        return "[Circular]"; // Replace it with a placeholder
+        return "[Circular]";
       }
-      // If it's a new object, add it to our cache
       seen.add(value);
     }
-    // Return the value to be serialized
     return value;
   };
 };

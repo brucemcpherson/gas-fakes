@@ -29,7 +29,6 @@ const claspDefaultPath = "./.clasp.json";
 const propertiesDefaultPath = "/tmp/gas-fakes/properties";
 const cacheDefaultPath = "/tmp/gas-fakes/cache";
 
-// Helper to ensure init has happened before any worker call
 const safeCallSync = (method, ...args) => {
   debugLog(`safeCallSync invoking worker task: ${method}`);
   if (method !== "sxInit" && !Auth.hasAuth()) {
@@ -41,20 +40,11 @@ const safeCallSync = (method, ...args) => {
   return result;
 };
 
-// note that functions like Sheets.newGridRange() etc create objects that contain get and set functions
-// the makesynchronous functions need data that can be serialized. so we need to string/parse to normlaize them
 const normalizeSerialization = (ob) =>
   is.nullOrUndefined(ob) || !is.object(ob)
     ? ob
     : JSON.parse(JSON.stringify(ob));
 
-/**
- * check and register a result in cache
- * @param {import('./sxdrive.js').SxResult} result the result of a sync api call
- * @param {boolean} [allow404=false] whether to allow 404 errors
- * @param {string} [fields] the fields to register
- * @return {import('./sxdrive.js').SxResult}
- */
 const registerSx = (result, allow404 = false, fields) => {
   const { data, response } = result;
   debugLog("registerSx check:", {
@@ -64,8 +54,6 @@ const registerSx = (result, allow404 = false, fields) => {
     responseStatus: response?.status,
   });
 
-  // If data is a file metadata object (has an id), register it in the cache.
-  // If it's media content (array) or doesn't have an ID, skip registration.
   if (is.plainObject(data) && is.nonEmptyString(data.id)) {
     checkResponse(data.id, response, allow404);
     const cachedData = improveFileCache(data.id, data, fields);
@@ -76,7 +64,6 @@ const registerSx = (result, allow404 = false, fields) => {
     };
   }
 
-  // For other cases (like alt=media content), just return the result as is.
   debugLog("registerSx skipped caching (not a plain object metadata or lacks id)");
   return result;
 };
@@ -95,18 +82,6 @@ const register = (id, cacher, result, allow404 = false, params) => {
   }
 };
 
-/**
- * sync a call to Drive api to stream a download
- * @param {object} p pargs
- * @param {string} p.method - update or create
- * @param {string} [p.file] the file meta data
- * @param {blob} [p.blob] the content
- * @param {string} [p.fields] the fields to return
- * @param {string} [p.mimeType] the mimeType to assign
- * @param {string} [p.fileId] the fileId - required of patching
- * @param {object} [p.params] any extra params
- * @return {import('./sxdrive.js').SxResult} from the drive api
- */
 const fxStreamUpMedia = ({
   file = {},
   blob,
@@ -116,9 +91,8 @@ const fxStreamUpMedia = ({
   params = {},
 }) => {
   debugLog(`fxStreamUpMedia method: "${method}", fileId: "${fileId}"`, { file, params });
-  // merge the required fields with the minimum
   fields = mergeParamStrings(minFields, fields);
-  
+
   const bytes = blob ? blob.getBytes() : null;
   debugLog("fxStreamUpMedia byte info:", {
     hasBlob: Boolean(blob),
@@ -138,25 +112,28 @@ const fxStreamUpMedia = ({
 
   debugLog("fxStreamUpMedia sxStreamUpMedia result:", JSON.stringify(result));
 
-  if (method === "create" && result.data?.id) {
-    if (ScriptApp.__behavior.sandBoxMode) {
-      debugLog(`fxStreamUpMedia registering created file ${result.data.id} in sandbox`);
+  if (
+    (method === "create" ||
+      (ScriptApp.__platform === "lsn" && method === "update")) &&
+    result.data?.id
+  ) {
+    if (ScriptApp.__behavior?.sandBoxMode) {
+      debugLog(`fxStreamUpMedia registering file ${result.data.id} in sandbox`);
       ScriptApp.__behavior.addFile(result.data?.id);
+    }
+    if (
+      ScriptApp.__platform === "lsn" &&
+      method === "update" &&
+      fileId &&
+      result.data.id !== fileId
+    ) {
+      improveFileCache(fileId, null);
     }
   }
 
-  // check result and register in cache
   return registerSx(result, false, fields);
 };
 
-/**
- * sync a call to Drive api
- * @param {object} p pargs
- * @param {string} p.prop the prop of drive eg 'files' for drive.files
- * @param {string} p.method the method of drive eg 'list' for drive.files.list
- * @param {object} p.params the params to add to the request
- * @return {DriveResponse} from the drive api
- */
 const fxDrive = ({ prop, method, params, options }) => {
   debugLog(`fxDrive call: ${prop}.${method}`, { params, options });
   const result = safeCallSync("sxDrive", {
@@ -216,15 +193,6 @@ const fxGeneric = ({
   return result;
 };
 
-/**
- * sync a call to Drive api get
- * @param {object} p pargs
- * @param {string} p.id the file id
- * @param {boolean} [p.allowCache=true] whether to allow the result to come from cache
- * @param {boolean} [p.allow404=false] whether to allow 404 errors
- * @param {object} p.params the params to add to the request
- * @return {DriveResponse} from the drive api
- */
 const fxDriveGet = ({
   id,
   params = {},
@@ -268,12 +236,6 @@ const fxDriveGet = ({
   return registerSx(result, allow404, params.fields);
 };
 
-/**
- * zipper
- * @param {object} p
- * @param {FakeBlob} p.blobs an array of blobs to be zipped
- * @returns {FakeBlob} a combined zip file
- */
 const fxZipper = ({ blobs }) => {
   debugLog("fxZipper processing blobs count:", blobs?.length);
   const dupCheck = new Set();
@@ -295,12 +257,6 @@ const fxZipper = ({ blobs }) => {
   });
 };
 
-/**
- * Unzipper
- * @param {object} p
- * @param {FakeBlob} p.blob the blob containing the zipped files
- * @returns {FakeBlob[]} each of the files unzipped
- */
 const fxUnzipper = ({ blob }) => {
   debugLog("fxUnzipper processing blob name:", blob?.getName());
   const blobContent = {
@@ -313,17 +269,6 @@ const fxUnzipper = ({ blob }) => {
   });
 };
 
-/**
- * initialize all the stuff at the beginning such as manifest content and settings
- * and register them all in Auth object for future reference
- * @param {object} p pargs
- * @param {string} p.manifestPath where to find the manifest by default
- * @param {string} p.claspPath where to find the clasp file by default
- * @param {string} p.cachePath the cache files
- * @param {string} p.propertiesPath the properties file location
- * @param {string[]} [p.platformAuth] list of platforms to authenticate
- * @return {object} the finalized versions of all the above
- */
 export const fxInit = ({
   manifestPath = manifestDefaultPath,
   claspPath = claspDefaultPath,
@@ -395,7 +340,6 @@ const fxRefreshToken = () => {
 };
 
 const fxDriveMedia = ({ id, params = {}, options = {} }) => {
-  // Enforce alt=media parameter so fxDriveGet/worker knows this is a media request
   const mediaParams = {
     ...params,
     alt: "media",
@@ -404,7 +348,7 @@ const fxDriveMedia = ({ id, params = {}, options = {} }) => {
   return fxDriveGet({
     id,
     params: mediaParams,
-    allowCache: false, // Force cache bypass for binary/text payload retrieval
+    allowCache: false,
     options,
   });
 };

@@ -3,6 +3,13 @@ import { assert } from "@sindresorhus/is";
 import { slogger } from "./slogger.js";
 import Papa from "papaparse";
 
+export const getErrorStatus = (err) =>(
+  err?.statusCode ??
+  err?.status ??
+  err?.response?.statusCode ??
+  err?.response?.status ??
+  Number(String(err?.message || "").match(/\bstatus code (\d{3})\b/i)?.[1])) ||
+  null;
 /**
  * 1:1 drop-in replacement for Utilities.parseCsv
  * @param {string} csv - The CSV text string.
