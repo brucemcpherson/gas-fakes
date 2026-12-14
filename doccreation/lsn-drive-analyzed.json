@@ -2,7 +2,7 @@
   "serviceName": "Drive",
   "url": "https://developers.google.com/apps-script/reference/drive",
   "description": "This service lets scripts create, find, and modify files and folders in\nGoogle Drive. Although the built-in Drive service is easier to use, it has some limitations.\n  For the most\n  up-to-date features and support, and to access files or folders in shared drives, use the\n  advanced Drive service.",
-  "analyzedAt": "2026-12-14T09:54:38.500Z",
+  "analyzedAt": "2026-12-14T15:49:15.416Z",
   "repoRoot": "..",
   "lsnDir": "src/support/lsn",
   "testsFile": "test/testlsndrive.js",

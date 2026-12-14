@@ -51,7 +51,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L652"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L675"
           },
           {
             "method": "addEditor(User)",
@@ -60,7 +60,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L652"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L675"
           },
           {
             "method": "addEditors(String)",
@@ -69,7 +69,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L666"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L689"
           },
           {
             "method": "addViewer(String)",
@@ -78,7 +78,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L638"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L661"
           },
           {
             "method": "addViewer(User)",
@@ -87,7 +87,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L638"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L661"
           },
           {
             "method": "addViewers(String)",
@@ -96,7 +96,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L631"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L654"
           },
           {
             "method": "createFile(BlobSource)",
@@ -159,7 +159,7 @@
             "returnType": "Permission",
             "returnDescription": "The permissions granted to the user.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L569"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L592"
           },
           {
             "method": "getAccess(User)",
@@ -168,7 +168,7 @@
             "returnType": "Permission",
             "returnDescription": "The permissions granted to the user.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L569"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L592"
           },
           {
             "method": "getDateCreated()",
@@ -293,8 +293,8 @@
             "description": "Gets the resource key of the Folder that is required to access items that\nhave been shared using a link.",
             "returnType": "String",
             "returnDescription": "The resource key of the Folder.",
-            "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L553"
+            "gas-fakes status": "completed",
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L576"
           },
           {
             "method": "getSecurityUpdateEligible()",
@@ -302,8 +302,8 @@
             "description": "Gets whether this Folder is eligible to apply the security update that\nrequires a resource key for access when it's shared using a link.",
             "returnType": "Boolean",
             "returnDescription": "Whether the resource key requirement can be applied for the Folder.",
-            "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L557"
+            "gas-fakes status": "completed",
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L580"
           },
           {
             "method": "getSecurityUpdateEnabled()",
@@ -311,8 +311,8 @@
             "description": "Gets whether this Folder requires a resource key for access when it's\nshared using a link. This requirement is turned on by default for eligible files and folders.\nTo turn the resource key requirement on or off for eligible files, use \nsetSecurityUpdateEnabled.",
             "returnType": "Boolean",
             "returnDescription": "Whether the resource key requirement is enabled for this Folder.",
-            "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L561"
+            "gas-fakes status": "completed",
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L584"
           },
           {
             "method": "getSharingAccess()",
@@ -321,7 +321,7 @@
             "returnType": "Access",
             "returnDescription": "which class of users can access the Folder",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L521"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L544"
           },
           {
             "method": "getSharingPermission()",
@@ -330,7 +330,7 @@
             "returnType": "Permission",
             "returnDescription": "the permissions granted to users who can access the Folder",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L492"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L515"
           },
           {
             "method": "getSize()",
@@ -366,7 +366,7 @@
             "returnType": "Boolean",
             "returnDescription": "true if users with edit permissions are allowed to share with other users or\n    change the permissions; false if not.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L428"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L449"
           },
           {
             "method": "isStarred()",
@@ -402,7 +402,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L645"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L668"
           },
           {
             "method": "removeEditor(User)",
@@ -411,7 +411,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L645"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L668"
           },
           {
             "method": "removeViewer(String)",
@@ -420,7 +420,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L659"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L682"
           },
           {
             "method": "removeViewer(User)",
@@ -429,7 +429,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L659"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L682"
           },
           {
             "method": "revokePermissions(String)",
@@ -438,7 +438,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L589"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L612"
           },
           {
             "method": "revokePermissions(User)",
@@ -447,7 +447,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L589"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L612"
           },
           {
             "method": "searchFiles(String)",
@@ -492,7 +492,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L611"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L634"
           },
           {
             "method": "setOwner(User)",
@@ -501,7 +501,7 @@
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L611"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L634"
           },
           {
             "method": "setSecurityUpdateEnabled(Boolean)",
@@ -509,8 +509,8 @@
             "description": "Sets whether the Folder requires a resource key for access when it's\nshared using a link. Eligible files and folders are enabled by default.",
             "returnType": "Folder",
             "returnDescription": "This Folder, for chaining.",
-            "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L565"
+            "gas-fakes status": "completed",
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L588"
           },
           {
             "method": "setShareableByEditors(Boolean)",
@@ -537,7 +537,7 @@
             "returnType": "Folder",
             "returnDescription": "this Folder, for chaining",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L437"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L458"
           },
           {
             "method": "setTrashed(Boolean)",
@@ -546,7 +546,7 @@
             "returnType": "Folder",
             "returnDescription": "this Folder, for chaining",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L446"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L467"
           }
         ]
       },
@@ -563,7 +563,7 @@
             "returnType": "String|null",
             "returnDescription": "the domain name associated with the user's account",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/common/fakeuser.js#L26"
+            "implementationLink": "src/services/common/fakeuser.js#L28"
           },
           {
             "method": "getEmail()",
@@ -572,7 +572,7 @@
             "returnType": "String|null",
             "returnDescription": "the user's email's address, or a blank string if the email address is not available",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/common/fakeuser.js#L20"
+            "implementationLink": "src/services/common/fakeuser.js#L22"
           },
           {
             "method": "getName()",
@@ -581,7 +581,7 @@
             "returnType": "String|null",
             "returnDescription": "the user's name, or null if the name is not available",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/common/fakeuser.js#L32"
+            "implementationLink": "src/services/common/fakeuser.js#L40"
           },
           {
             "method": "getPhotoUrl()",
@@ -590,7 +590,7 @@
             "returnType": "String|null",
             "returnDescription": "the URL for the user's photo, or null if the photo is not available",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/common/fakeuser.js#L29"
+            "implementationLink": "src/services/common/fakeuser.js#L34"
           }
         ]
       },
@@ -987,7 +987,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L673"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L696"
           },
           {
             "method": "addCommenter(User)",
@@ -996,7 +996,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L673"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L696"
           },
           {
             "method": "addCommenters(String)",
@@ -1005,7 +1005,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L680"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L703"
           },
           {
             "method": "addEditor(String)",
@@ -1014,7 +1014,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L652"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L675"
           },
           {
             "method": "addEditor(User)",
@@ -1023,7 +1023,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L652"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L675"
           },
           {
             "method": "addEditors(String)",
@@ -1032,7 +1032,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L666"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L689"
           },
           {
             "method": "addViewer(String)",
@@ -1041,7 +1041,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L638"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L661"
           },
           {
             "method": "addViewer(User)",
@@ -1050,7 +1050,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L638"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L661"
           },
           {
             "method": "addViewers(String)",
@@ -1059,7 +1059,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L631"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L654"
           },
           {
             "method": "getAccess(String)",
@@ -1068,7 +1068,7 @@
             "returnType": "Permission",
             "returnDescription": "The permissions granted to the user.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L569"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L592"
           },
           {
             "method": "getAccess(User)",
@@ -1077,7 +1077,7 @@
             "returnType": "Permission",
             "returnDescription": "The permissions granted to the user.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L569"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L592"
           },
           {
             "method": "getAs(String)",
@@ -1193,8 +1193,8 @@
             "description": "Gets the resource key of the File that is required to access items that\nhave been shared using a link.",
             "returnType": "String",
             "returnDescription": "The resource key of the File.",
-            "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L553"
+            "gas-fakes status": "completed",
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L576"
           },
           {
             "method": "getSecurityUpdateEligible()",
@@ -1202,8 +1202,8 @@
             "description": "Gets whether this File is eligible to apply the security update that\nrequires a resource key for access when it's shared using a link.",
             "returnType": "Boolean",
             "returnDescription": "Whether the resource key requirement can be applied for the File.",
-            "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L557"
+            "gas-fakes status": "completed",
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L580"
           },
           {
             "method": "getSecurityUpdateEnabled()",
@@ -1211,8 +1211,8 @@
             "description": "Gets whether this File requires a resource key for access when it's\nshared using a link. This requirement is turned on by default for eligible files and folders.\nTo turn the resource key requirement on or off for eligible files, use \nsetSecurityUpdateEnabled.",
             "returnType": "Boolean",
             "returnDescription": "Whether the resource key requirement is enabled for this File.",
-            "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L561"
+            "gas-fakes status": "completed",
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L584"
           },
           {
             "method": "getSharingAccess()",
@@ -1221,7 +1221,7 @@
             "returnType": "Access",
             "returnDescription": "which class of users can access the File",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L521"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L544"
           },
           {
             "method": "getSharingPermission()",
@@ -1230,7 +1230,7 @@
             "returnType": "Permission",
             "returnDescription": "the permissions granted to users who can access the File",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L492"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L515"
           },
           {
             "method": "getSize()",
@@ -1302,7 +1302,7 @@
             "returnType": "Boolean",
             "returnDescription": "true if users with edit permissions are allowed to share with other users or\n    change the permissions; false if not.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L428"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L449"
           },
           {
             "method": "isStarred()",
@@ -1374,7 +1374,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L687"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L710"
           },
           {
             "method": "removeCommenter(User)",
@@ -1383,7 +1383,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L687"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L710"
           },
           {
             "method": "removeEditor(String)",
@@ -1392,7 +1392,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L645"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L668"
           },
           {
             "method": "removeEditor(User)",
@@ -1401,7 +1401,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L645"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L668"
           },
           {
             "method": "removeViewer(String)",
@@ -1410,7 +1410,7 @@
             "returnType": "File",
             "returnDescription": "This File for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L659"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L682"
           },
           {
             "method": "removeViewer(User)",
@@ -1419,7 +1419,7 @@
             "returnType": "File",
             "returnDescription": "This File for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L659"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L682"
           },
           {
             "method": "revokePermissions(String)",
@@ -1428,7 +1428,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L589"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L612"
           },
           {
             "method": "revokePermissions(User)",
@@ -1437,7 +1437,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L589"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L612"
           },
           {
             "method": "setContent(String)",
@@ -1473,7 +1473,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L611"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L634"
           },
           {
             "method": "setOwner(User)",
@@ -1482,7 +1482,7 @@
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L611"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L634"
           },
           {
             "method": "setSecurityUpdateEnabled(Boolean)",
@@ -1490,8 +1490,8 @@
             "description": "Sets whether the File requires a resource key for access when it's\nshared using a link. Eligible files and folders are enabled by default.",
             "returnType": "File",
             "returnDescription": "This File, for chaining.",
-            "gas-fakes status": "in progress",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L565"
+            "gas-fakes status": "completed",
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L588"
           },
           {
             "method": "setShareableByEditors(Boolean)",
@@ -1518,7 +1518,7 @@
             "returnType": "File",
             "returnDescription": "this File, for chaining",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L437"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L458"
           },
           {
             "method": "setTrashed(Boolean)",
@@ -1527,7 +1527,7 @@
             "returnType": "File",
             "returnDescription": "this File, for chaining",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L446"
+            "implementationLink": "src/services/driveapp/fakedrivemeta.js#L467"
           }
         ]
       }
@@ -2259,7 +2259,7 @@
             "returnType": "String",
             "returnDescription": "The user's email's address, or a blank string if security policies do not allow access\n    to the user's email address.",
             "gas-fakes status": "completed",
-            "implementationLink": "src/services/common/fakeuser.js#L20"
+            "implementationLink": "src/services/common/fakeuser.js#L22"
           }
         ]
       },

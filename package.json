@@ -48,7 +48,10 @@
   "license": "MIT",
   "main": "main.js",
   "description": "An implementation of the Google Workspace Apps Script runtime: Run native App Script Code on Node and Cloud Run",
-  "repository": "github:brucemcpherson/gas-fakes",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brucemcpherson/gas-fakes.git"
+  },
   "homepage": "https://ramblings.mcpher.com/a-proof-of-concept-implementation-of-apps-script-environment-on-node/",
   "bin": {
     "gas-fakes": "gas-fakes.js"
