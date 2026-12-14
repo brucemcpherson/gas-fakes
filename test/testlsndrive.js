@@ -86,6 +86,14 @@ export const testLsnDrive = (pack) => {
       is.nonEmptyString(effectiveUser.getName()),
       "Effective user name should be non-empty",
     );
+    t.truthy(
+      t.threw(() => effectiveUser.getDomain()),
+      "User.getDomain() should throw as unimplementable on LSN",
+    );
+    t.truthy(
+      t.threw(() => effectiveUser.getPhotoUrl()),
+      "User.getPhotoUrl() should throw as unimplementable on LSN",
+    );
 
     const sourceToken = ScriptApp.__getSourceOAuthToken();
     t.true(
@@ -143,6 +151,118 @@ export const testLsnDrive = (pack) => {
     t.true(is.nonEmptyString(lsnFixes.TEXT_FILE_ID));
   });
 
+    unit.section("LSN Search Helpers (Folders, Files, and MIME Type)", (t) => {
+    const prefix = lsnFixes.PREFIX || "";
+    const searchFolderName = `${prefix}lsn-search-dir-${runId}`;
+    const searchFileName = `${prefix}lsn-search-doc-${runId}.txt`;
+    const searchContent = `searchable content ${runId}`;
+
+    const folder = DriveApp.getRootFolder().createFolder(searchFolderName);
+    toTrash.push(folder);
+
+    const file = folder.createFile(searchFileName, searchContent, "text/plain");
+    toTrash.push(file);
+
+    const folderMatches = DriveApp.getFoldersByName(searchFolderName);
+    const foundFolders = [];
+    while (folderMatches.hasNext()) {
+      foundFolders.push(folderMatches.next());
+    }
+    t.true(
+      foundFolders.length >= 1,
+      "getFoldersByName should find the created folder",
+    );
+    t.true(
+      foundFolders.some((f) => f.getId() === folder.getId()),
+      "getFoldersByName results should include created folder ID",
+    );
+
+    const folderFileMatches = folder.getFilesByName(searchFileName);
+    t.true(
+      folderFileMatches.hasNext(),
+      "folder.getFilesByName should find the created file",
+    );
+    const matchedFolderFile = folderFileMatches.next();
+    t.is(
+      matchedFolderFile.getId(),
+      file.getId(),
+      "Matched file ID should match created file",
+    );
+    t.false(
+      folderFileMatches.hasNext(),
+      "folder.getFilesByName should return only one match for unique runId name",
+    );
+
+    const appFileMatches = DriveApp.getFilesByName(searchFileName);
+    const hasAppMatch = appFileMatches.hasNext();
+    t.true(hasAppMatch, "DriveApp.getFilesByName should find the created file");
+    if (hasAppMatch) {
+      t.is(
+        appFileMatches.next().getName(),
+        searchFileName,
+        "Matched file name should match",
+      );
+    }
+
+    const pdfMatches = DriveApp.getFilesByType("application/pdf");
+    const pdfIds = [];
+    while (pdfMatches.hasNext()) {
+      const pdfItem = pdfMatches.next();
+      t.is(
+        pdfItem.getMimeType(),
+        "application/pdf",
+        "getFilesByType('application/pdf') item MIME type should be application/pdf",
+      );
+      pdfIds.push(pdfItem.getId());
+    }
+    t.true(
+      pdfIds.includes(lsnFixes.PDF_ID),
+      "getFilesByType('application/pdf') should include PDF fixture",
+    );
+
+    // Trashed files and folders iterators (verify actual trashbin lookup)
+    const trashedTestFolder = DriveApp.getRootFolder().createFolder(
+      `${prefix}lsn-trash-dir-${runId}`,
+    );
+    toTrash.push(trashedTestFolder);
+    const trashedTestFile = DriveApp.getRootFolder().createFile(
+      `${prefix}lsn-trash-file-${runId}.txt`,
+      `trash-${runId}`,
+      "text/plain",
+    );
+    toTrash.push(trashedTestFile);
+
+    trashedTestFolder.setTrashed(true);
+    trashedTestFile.setTrashed(true);
+
+    const trashedFilesIt = DriveApp.getTrashedFiles();
+    t.true(Reflect.has(trashedFilesIt, "hasNext"));
+    t.true(Reflect.has(trashedFilesIt, "next"));
+    const trashedFileIds = [];
+    while (trashedFilesIt.hasNext()) {
+      trashedFileIds.push(trashedFilesIt.next().getId());
+    }
+    t.true(
+      trashedFileIds.includes(trashedTestFile.getId()),
+      "DriveApp.getTrashedFiles() should include trashed file",
+    );
+
+    const trashedFoldersIt = DriveApp.getTrashedFolders();
+    t.true(Reflect.has(trashedFoldersIt, "hasNext"));
+    t.true(Reflect.has(trashedFoldersIt, "next"));
+    const trashedFolderIds = [];
+    while (trashedFoldersIt.hasNext()) {
+      trashedFolderIds.push(trashedFoldersIt.next().getId());
+    }
+    t.true(
+      trashedFolderIds.includes(trashedTestFolder.getId()),
+      "DriveApp.getTrashedFolders() should include trashed folder",
+    );
+
+    trashedTestFile.setTrashed(false);
+    trashedTestFolder.setTrashed(false);
+  });
+  
   unit.section("LSN FakeDriveMeta Permissions, Sharing, and Ownership", (t) => {
     const prefix = lsnFixes.PREFIX || "";
     const testEmail = lsnFixes.EMAIL || "test@example.com";
@@ -232,6 +352,88 @@ export const testLsnDrive = (pack) => {
         DriveApp.Permission.NONE,
         "Folder.setSharing() should update sharing permission",
       );
+
+      // Update link permission to EDIT and verify persistence on a fresh fetch
+      targetFile.setSharing(
+        DriveApp.Access.ANYONE_WITH_LINK,
+        DriveApp.Permission.EDIT,
+      );
+      const freshSharedFile = DriveApp.getFileById(targetFile.getId());
+      t.is(
+        freshSharedFile.getSharingAccess(),
+        DriveApp.Access.ANYONE_WITH_LINK,
+        "Freshly fetched file should reflect ANYONE_WITH_LINK",
+      );
+      t.is(
+        freshSharedFile.getSharingPermission(),
+        DriveApp.Permission.EDIT,
+        "Freshly fetched file should reflect EDIT link permission",
+      );
+
+      // Unimplementable Access / Permission values on LSN must throw
+      t.truthy(
+        t.threw(() =>
+          targetFile.setSharing(
+            DriveApp.Access.ANYONE,
+            DriveApp.Permission.VIEW,
+          ),
+        ),
+        "Access.ANYONE should throw on LSN",
+      );
+      t.truthy(
+        t.threw(() =>
+          targetFile.setSharing(
+            DriveApp.Access.DOMAIN,
+            DriveApp.Permission.VIEW,
+          ),
+        ),
+        "Access.DOMAIN should throw on LSN",
+      );
+      t.truthy(
+        t.threw(() =>
+          targetFile.setSharing(
+            DriveApp.Access.DOMAIN_WITH_LINK,
+            DriveApp.Permission.VIEW,
+          ),
+        ),
+        "Access.DOMAIN_WITH_LINK should throw on LSN",
+      );
+      t.truthy(
+        t.threw(() =>
+          targetFile.setSharing(
+            DriveApp.Access.ANYONE_WITH_LINK,
+            DriveApp.Permission.COMMENT,
+          ),
+        ),
+        "Permission.COMMENT should throw on LSN",
+      );
+      t.truthy(
+        t.threw(() =>
+          targetFile.setSharing(
+            DriveApp.Access.ANYONE_WITH_LINK,
+            DriveApp.Permission.ORGANIZER,
+          ),
+        ),
+        "Permission.ORGANIZER should throw on LSN",
+      );
+      t.truthy(
+        t.threw(() =>
+          targetFile.setSharing(
+            DriveApp.Access.ANYONE_WITH_LINK,
+            DriveApp.Permission.FILE_ORGANIZER,
+          ),
+        ),
+        "Permission.FILE_ORGANIZER should throw on LSN",
+      );
+      t.truthy(
+        t.threw(() =>
+          targetFile.setSharing(
+            DriveApp.Access.ANYONE_WITH_LINK,
+            DriveApp.Permission.OWNER,
+          ),
+        ),
+        "Permission.OWNER in setSharing should throw on LSN",
+      );
     }
 
     // 3. Editors, viewers, commenters, access lookup & revocation (File)
@@ -246,33 +448,56 @@ export const testLsnDrive = (pack) => {
 
     targetFile.addEditor(collaboratorEmail);
     t.true(
-      targetFile.getEditors().length >= 1,
-      "File.addEditor() should add an editor",
+      targetFile.getEditors().some((u) => u.getEmail() === collaboratorEmail),
+      "File.addEditor() should add an editor visible in getEditors()",
     );
-    t.truthy(
-      targetFile.getAccess(collaboratorEmail) !== undefined,
-      "File.getAccess() should return permission for added editor",
+    t.is(
+      targetFile.getAccess(collaboratorEmail),
+      DriveApp.Permission.EDIT,
+      "File.getAccess() should return Permission.EDIT for added editor",
     );
 
     targetFile.addEditors([`${prefix}ed2-${runId}@example.com`]);
     targetFile.removeEditor(collaboratorEmail);
+    t.is(
+      targetFile.getAccess(collaboratorEmail),
+      DriveApp.Permission.NONE,
+      "File.getAccess() should return Permission.NONE after removeEditor()",
+    );
 
     targetFile.addViewer(viewerEmail);
     t.true(
-      targetFile.getViewers().length >= 1,
-      "File.addViewer() should add a viewer",
+      targetFile.getViewers().some((u) => u.getEmail() === viewerEmail),
+      "File.addViewer() should add a viewer visible in getViewers()",
+    );
+    t.is(
+      targetFile.getAccess(viewerEmail),
+      DriveApp.Permission.VIEW,
+      "File.getAccess() should return Permission.VIEW for added viewer",
     );
     targetFile.addViewers([`${prefix}vw2-${runId}@example.com`]);
     targetFile.removeViewer(viewerEmail);
 
-    targetFile.addCommenter(commenterEmail);
-    targetFile.addCommenters([`${prefix}cm2-${runId}@example.com`]);
-    targetFile.removeCommenter(commenterEmail);
+    // Commenters are not supported in LSN
+    t.truthy(
+      t.threw(() => targetFile.addCommenter(commenterEmail)),
+      "File.addCommenter() should throw on LSN",
+    );
+    t.truthy(
+      t.threw(() =>
+        targetFile.addCommenters([`${prefix}cm2-${runId}@example.com`]),
+      ),
+      "File.addCommenters() should throw on LSN",
+    );
+    t.truthy(
+      t.threw(() => targetFile.removeCommenter(commenterEmail)),
+      "File.removeCommenter() should throw on LSN",
+    );
 
-    targetFile.revokePermissions(viewerEmail);
+    targetFile.revokePermissions(`${prefix}vw2-${runId}@example.com`);
     t.falsey(
       t.threw(() => targetFile.revokePermissions(commenterEmail)),
-      "File.revokePermissions() should not throw for existing/revoked user",
+      "File.revokePermissions() should not throw for non-existent user",
     );
 
     // 4. Editors, viewers, access lookup & revocation (Folder)
@@ -298,11 +523,28 @@ export const testLsnDrive = (pack) => {
     targetFolder.removeViewer(viewerEmail);
     targetFolder.revokePermissions(viewerEmail);
 
-    // 5. Owner getter & setter (File and Folder)
+    // 5. Owner getter & setter (File and Folder) + User methods
     const initialFileOwner = targetFile.getOwner();
     t.truthy(
       initialFileOwner !== undefined,
-      "File.getOwner() should return owner info or null",
+      "File.getOwner() should return owner info",
+    );
+    t.is(
+      initialFileOwner.getEmail(),
+      testEmail,
+      "File owner getEmail() should match testEmail",
+    );
+    t.true(
+      is.nonEmptyString(initialFileOwner.getName()),
+      "File owner getName() should be non-empty",
+    );
+    t.truthy(
+      t.threw(() => initialFileOwner.getDomain()),
+      "File owner getDomain() should throw on LSN",
+    );
+    t.truthy(
+      t.threw(() => initialFileOwner.getPhotoUrl()),
+      "File owner getPhotoUrl() should throw on LSN",
     );
     t.falsey(
       t.threw(() => targetFile.setOwner(testEmail)),
@@ -312,7 +554,12 @@ export const testLsnDrive = (pack) => {
     const initialFolderOwner = targetFolder.getOwner();
     t.truthy(
       initialFolderOwner !== undefined,
-      "Folder.getOwner() should return owner info or null",
+      "Folder.getOwner() should return owner info",
+    );
+    t.is(
+      initialFolderOwner.getEmail(),
+      testEmail,
+      "Folder owner getEmail() should match testEmail",
     );
     t.falsey(
       t.threw(() => targetFolder.setOwner(testEmail)),
@@ -337,6 +584,39 @@ export const testLsnDrive = (pack) => {
         sameTypeBlob.getDataAsString(),
         textFile.getBlob().getDataAsString(),
         "getAs('text/plain') content should match original file content",
+      );
+      t.truthy(
+        t.threw(() => textFile.getAs("application/pdf")),
+        "File.getAs('application/pdf') cross-type conversion should throw on LSN",
+      );
+
+      // Shortcuts cannot be simulated in LSN and must throw when called
+      const rootFolder = DriveApp.getRootFolder();
+      t.truthy(
+        t.threw(() => DriveApp.createShortcut(lsnFixes.TEXT_FILE_ID)),
+        "DriveApp.createShortcut() should throw on LSN",
+      );
+      t.truthy(
+        t.threw(() =>
+          DriveApp.createShortcutForTargetIdAndResourceKey(
+            lsnFixes.TEXT_FILE_ID,
+            "rk",
+          ),
+        ),
+        "DriveApp.createShortcutForTargetIdAndResourceKey() should throw on LSN",
+      );
+      t.truthy(
+        t.threw(() => rootFolder.createShortcut(lsnFixes.TEXT_FILE_ID)),
+        "Folder.createShortcut() should throw on LSN",
+      );
+      t.truthy(
+        t.threw(() =>
+          rootFolder.createShortcutForTargetIdAndResourceKey(
+            lsnFixes.TEXT_FILE_ID,
+            "rk",
+          ),
+        ),
+        "Folder.createShortcutForTargetIdAndResourceKey() should throw on LSN",
       );
 
       const thumbnail = textFile.getThumbnail();
@@ -825,84 +1105,7 @@ export const testLsnDrive = (pack) => {
     );
   });
 
-  unit.section("LSN Search Helpers (Folders, Files, and MIME Type)", (t) => {
-    const prefix = lsnFixes.PREFIX || "";
-    const searchFolderName = `${prefix}lsn-search-dir-${runId}`;
-    const searchFileName = `${prefix}lsn-search-doc-${runId}.txt`;
-    const searchContent = `searchable content ${runId}`;
 
-    const folder = DriveApp.getRootFolder().createFolder(searchFolderName);
-    toTrash.push(folder);
-
-    const file = folder.createFile(searchFileName, searchContent, "text/plain");
-    toTrash.push(file);
-
-    const folderMatches = DriveApp.getFoldersByName(searchFolderName);
-    const foundFolders = [];
-    while (folderMatches.hasNext()) {
-      foundFolders.push(folderMatches.next());
-    }
-    t.true(
-      foundFolders.length >= 1,
-      "getFoldersByName should find the created folder",
-    );
-    t.true(
-      foundFolders.some((f) => f.getId() === folder.getId()),
-      "getFoldersByName results should include created folder ID",
-    );
-
-    const folderFileMatches = folder.getFilesByName(searchFileName);
-    t.true(
-      folderFileMatches.hasNext(),
-      "folder.getFilesByName should find the created file",
-    );
-    const matchedFolderFile = folderFileMatches.next();
-    t.is(
-      matchedFolderFile.getId(),
-      file.getId(),
-      "Matched file ID should match created file",
-    );
-    t.false(
-      folderFileMatches.hasNext(),
-      "folder.getFilesByName should return only one match for unique runId name",
-    );
-
-    const appFileMatches = DriveApp.getFilesByName(searchFileName);
-    const hasAppMatch = appFileMatches.hasNext();
-    t.true(hasAppMatch, "DriveApp.getFilesByName should find the created file");
-    if (hasAppMatch) {
-      t.is(
-        appFileMatches.next().getName(),
-        searchFileName,
-        "Matched file name should match",
-      );
-    }
-
-    const pdfMatches = DriveApp.getFilesByType("application/pdf");
-    const pdfIds = [];
-    while (pdfMatches.hasNext()) {
-      const pdfItem = pdfMatches.next();
-      t.is(
-        pdfItem.getMimeType(),
-        "application/pdf",
-        "getFilesByType('application/pdf') item MIME type should be application/pdf",
-      );
-      pdfIds.push(pdfItem.getId());
-    }
-    t.true(
-      pdfIds.includes(lsnFixes.PDF_ID),
-      "getFilesByType('application/pdf') should include PDF fixture",
-    );
-
-    // Trashed files and folders iterators
-    const trashedFilesIt = DriveApp.getTrashedFiles();
-    t.true(Reflect.has(trashedFilesIt, "hasNext"));
-    t.true(Reflect.has(trashedFilesIt, "next"));
-
-    const trashedFoldersIt = DriveApp.getTrashedFolders();
-    t.true(Reflect.has(trashedFoldersIt, "hasNext"));
-    t.true(Reflect.has(trashedFoldersIt, "next"));
-  });
 
   unit.section("LSN Extended Metadata and File Properties", (t) => {
     const prefix = lsnFixes.PREFIX || "";

@@ -27,6 +27,7 @@ const makeUserFromPermission = (permission) => {
     email: permission.emailAddress,
     photoUrl: permission.photoLink,
     name: permission.displayName,
-    domain: permission.domain
+    domain: permission.domain,
+    platform: permission.platform
   })
 }

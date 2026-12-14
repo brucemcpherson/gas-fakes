@@ -2,6 +2,7 @@ import got from "got";
 import { Proxies } from "../proxies.js";
 import { isFolder } from "../helpers.js";
 import { downloadFromLocalRustFs } from "./localrust.js";
+import { lsnUnimplementable } from "./lsnhelpers.js";
 
 /**
  * LSN Drive files resource handler.
@@ -206,7 +207,6 @@ export class LsnFiles {
 
     const collectPagedItems = async (parentIdHint = null) => {
       let pageToken = null;
-      let guard = 0;
       do {
         const res = await this.listFiles(parentIdHint, {
           maxResults: 100,
@@ -221,8 +221,7 @@ export class LsnFiles {
           }
         }
         pageToken = res.nextPageToken || null;
-        guard += 1;
-      } while (pageToken && guard < 20);
+      } while (pageToken);
     };
 
     try {
@@ -336,7 +335,31 @@ export class LsnFiles {
     let files;
     let nextPageToken = null;
 
-    if (hasExplicitParent || (!nameFilter && !mimeTypeFilter)) {
+    if (trashedFilter === true && !hasExplicitParent) {
+      const trashItems = [];
+      let page = 1;
+      while (true) {
+        const resp = await this.drive._request(
+          "GET",
+          "/external_api/v1.0/items/trashbin/",
+          {
+            searchParams: page > 1 ? { page } : undefined,
+            suppressSyncError: true,
+          },
+        );
+        const body = resp.body || {};
+        const raw = Array.isArray(body)
+          ? body
+          : body.results || body.items || body.data || [];
+        if (!raw.length) break;
+        trashItems.push(
+          ...raw.map((item) => this.drive.translateFile(item)),
+        );
+        if (!body.next) break;
+        page += 1;
+      }
+      files = trashItems;
+    } else if (hasExplicitParent || (!nameFilter && !mimeTypeFilter)) {
       const result = await this.listFiles(parentId, params);
       files = result.files;
       nextPageToken = result.nextPageToken;
@@ -581,6 +604,22 @@ export class LsnFiles {
   }
 
   /**
+   * Shortcuts cannot be simulated in LSN Drive.
+   * @lsnUnimplementable createShortcut
+   */
+  createShortcut() {
+    return lsnUnimplementable("createShortcut");
+  }
+
+  /**
+   * Shortcuts with resource keys cannot be simulated in LSN Drive.
+   * @lsnUnimplementable createShortcutForTargetIdAndResourceKey
+   */
+  createShortcutForTargetIdAndResourceKey() {
+    return lsnUnimplementable("createShortcutForTargetIdAndResourceKey");
+  }
+
+  /**
    * Create a folder or file in LSN Drive in a Drive-compatible response envelope.
    * @param {object} [params] Create request parameters.
    * @returns {Promise<{data: object, response: {status: number}}>}
@@ -591,6 +630,10 @@ export class LsnFiles {
     const name = params.resource?.name;
     const content = params.content;
     const mimeType = params.mimeType || params.resource?.mimeType;
+
+    if (mimeType === "application/vnd.google-apps.shortcut") {
+      return lsnUnimplementable("createShortcut");
+    }
 
     const data = isDir
       ? await this.createDirectory(parentId, name)

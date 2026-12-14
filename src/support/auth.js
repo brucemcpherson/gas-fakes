@@ -139,6 +139,7 @@ const getAccessTokenInfo = async () => {
       token: id.accessToken,
       tokenInfo: {
         email: id.effectiveUser?.email,
+        platform: _platform,
         ...(id.effectiveUser?.name ? { name: id.effectiveUser.name } : {})
       }
     };
@@ -154,6 +155,7 @@ const getSourceAccessTokenInfo = async () => {
       token: id.activeUser?.token || id.accessToken,
       tokenInfo: {
         email: id.activeUser?.email,
+        platform: _platform,
         ...(id.activeUser?.name ? { name: id.activeUser.name } : {})
       }
     };

@@ -10,16 +10,16 @@ const getArg = (flag, fallback) => {
   const idx = args.indexOf(flag);
   return idx !== -1 && args[idx + 1] ? args[idx + 1] : fallback;
 };
-
+const OUTPUT_PATH = "/Users/brucemcpherson/Documents/repos/gas-fakes/progress";
 const repoRoot = path.resolve(getArg("--root", path.resolve(__dirname, "..")));
 const inputJsonPath = path.resolve(
   getArg("--input", path.join(__dirname, "lsn-drive-analyzed.json")),
 );
 const outMdPath = path.resolve(
-  getArg("--out-md", path.join(__dirname, "lsn-drive.md")),
+  getArg("--out-md", path.join(OUTPUT_PATH, "lsn-drive.md")),
 );
 const outSummaryPath = path.resolve(
-  getArg("--out-summary", path.join(__dirname, "lsn-drive-summary.md")),
+  getArg("--out-summary", path.join(OUTPUT_PATH, "lsn-drive-summary.md")),
 );
 
 const clean = (val) => (val ? String(val).replace(/\s+/g, " ").trim() : "");
@@ -44,13 +44,14 @@ if (!fs.existsSync(inputJsonPath)) {
 const data = JSON.parse(fs.readFileSync(inputJsonPath, "utf8"));
 const { summary, classes = [], scannedFiles = [] } = data;
 const totalUntested = summary.untested ?? 0;
+const totalUnimplementable = summary.unimplementable ?? 0;
 
 const mdLines = [
   "# LSN Drive Progress",
   "",
   data.description ? `${clean(data.description)}` : "",
   "",
-  `**Overall Progress:** ${summary.completed}/${summary.total} completed (${summary.completionPercent}%) · ${totalUntested} untested · ${summary.inProgress} in progress · ${summary.notStarted} not started`,
+  `**Overall Progress:** ${summary.completed}/${summary.total} completed (${summary.completionPercent}%) · ${totalUnimplementable} unimplementable · ${totalUntested} untested · ${summary.inProgress} in progress · ${summary.notStarted} not started`,
   "",
   `Scanned source files (\`${data.lsnDir}\`): ${scannedFiles.map((f) => `\`${f}\``).join(", ") || "none"}`,
   "",
@@ -73,8 +74,12 @@ for (const cls of classes) {
     mdLines.push(clean(cls.description));
     mdLines.push("");
   }
+  const unimplSuffix =
+    clsSummary.unimplementable > 0
+      ? ` · ${clsSummary.unimplementable} unimplementable`
+      : "";
   mdLines.push(
-    `**Class Progress:** ${clsSummary.completed}/${clsSummary.total} completed`,
+    `**Class Progress:** ${clsSummary.completed}/${clsSummary.total} completed${unimplSuffix}`,
   );
   mdLines.push("");
 
@@ -117,6 +122,7 @@ const summaryLines = [
   "| Metric | Count |",
   "| --- | ---: |",
   `| Completed | ${summary.completed} |`,
+  `| Unimplementable | ${totalUnimplementable} |`,
   `| Untested | ${totalUntested} |`,
   `| In Progress | ${summary.inProgress} |`,
   `| Not Started | ${summary.notStarted} |`,
@@ -125,20 +131,21 @@ const summaryLines = [
   "",
   "## By Class",
   "",
-  "| Class | Completed | Untested | In Progress | Not Started | Total |",
-  "| --- | ---: | ---: | ---: | ---: | ---: |",
+  "| Class | Completed | Unimplementable | Untested | In Progress | Not Started | Total |",
+  "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
 ];
 
 for (const cls of classes) {
   const s = cls.summary || {
     completed: 0,
+    unimplementable: 0,
     untested: 0,
     inProgress: 0,
     notStarted: 0,
     total: (cls.methods || []).length,
   };
   summaryLines.push(
-    `| ${escapePipes(cls.className)} | ${s.completed} | ${s.untested ?? 0} | ${s.inProgress} | ${s.notStarted} | ${s.total} |`,
+    `| ${escapePipes(cls.className)} | ${s.completed} | ${s.unimplementable ?? 0} | ${s.untested ?? 0} | ${s.inProgress} | ${s.notStarted} | ${s.total} |`,
   );
 }
 

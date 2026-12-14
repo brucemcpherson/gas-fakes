@@ -9,6 +9,8 @@ const __dirname = path.dirname(__filename);
 const repoRoot = path.resolve(__dirname, '..');
 const includeFilePath = path.join(repoRoot, '_includes', 'further.md');
 const progressFilePath = path.join(repoRoot, 'progress.md');
+const progressLsnPath = path.join(repoRoot, 'progress/lsn-drive-summary.md');
+
 const furtherReadingMarkerRegex = /## .* alt="gas-fakes logo" .* Further Reading/;
 
 function adjustRelativeLinks(content, depth) {
@@ -38,7 +40,7 @@ async function processMarkdownFiles() {
   try {
     const includeContentBase = await fs.readFile(includeFilePath, 'utf8');
     const progressContentBase = await fs.readFile(progressFilePath, 'utf8');
-
+    const progressLsnContent = await fs.readFile(progressLsnPath, 'utf8');
     // Find all .md files in the root, excluding those in node_modules and _includes
     const files = globSync('**/*.md', {
       cwd: repoRoot,
@@ -84,6 +86,7 @@ async function processMarkdownFiles() {
       // Adjust relative markdown links based on the depth of the target file
       adjustedIncludeContent = adjustRelativeLinks(adjustedIncludeContent, depth);
       let adjustedProgressContent = adjustRelativeLinks(progressContentBase, depth);
+      let adjustedProgressLsnContent = adjustRelativeLinks(progressLsnContent, depth);
 
       // 1. Remove all content from the marker onwards (the old appended block)
       content = content.substring(0, markerIndex);
@@ -92,7 +95,7 @@ async function processMarkdownFiles() {
       content = content.trimEnd();
 
       // 3. Append the progress content, then the further reading content
-      const newContent = content + '\n\n' + adjustedProgressContent + '\n\n' + adjustedIncludeContent;
+      const newContent = content + '\n\n' + adjustedProgressContent + '\n\n' + adjustedProgressLsnContent + '\n\n' + adjustedIncludeContent;
 
       await fs.writeFile(file, newContent, 'utf8');
       console.log(`Updated ${path.basename(file)} (depth: ${depth})`);

@@ -1,5 +1,6 @@
 import { newLsnDrive } from "./lsndrive.js";
 import { isFolder } from "../helpers.js";
+import { lsnUnimplementable } from "./lsnhelpers.js";
 
 /**
  * Instantiate an authenticated `LsnDrive` client from the worker Auth context.
@@ -90,6 +91,9 @@ export const handleLsnStream = async (
     }
 
     case "create": {
+      if (resolvedMimeType === "application/vnd.google-apps.shortcut") {
+        return lsnUnimplementable("createShortcut");
+      }
       if (isFolder({ mimeType: resolvedMimeType })) {
         const data = await files.createDirectory(parentId, fileName);
         return {

@@ -25,6 +25,7 @@
 - [getting started](GETTING_STARTED.md) - how to handle authentication for Workspace scopes.
 - [readme](README.md)
 - [apps script parity](notes/parity.md)
+- [La Suite numérique drive emulation authentication, and CLI setup](notes/lsn-setup.md)
 - [omlx setup](notes/omlx-setup.md)
 - [Natural Language Automation with Gemini Skills & MCP Server](notes/gemini-skills-mcp.md) - new skills-based agent approach.
 - [Add agent skills to gf_agent](https://ramblings.mcpher.com/add-skills-gf_agent/)

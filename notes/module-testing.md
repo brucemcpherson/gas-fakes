@@ -126,13 +126,13 @@ execute `bash togas.sh` to copy all files to apps script IDE. All tests can be r
 
 | Service | Classes | Methods | Completed | In Progress | Not Started |
 |---|---|---|---|---|---|
-| [Base](../progress/base.md) | 17 | 127 | 93 | 2 | 32 |
+| [Base](../progress/base.md) | 17 | 127 | 61 | 2 | 64 |
 | [Cache](../progress/cache.md) | 2 | 11 | 7 | 4 | 0 |
 | [Calendar](../progress/calendar.md) | 13 | 273 | 273 | 0 | 0 |
 | [Charts](../progress/charts.md) | 29 | 238 | 37 | 0 | 201 |
 | [Content](../progress/content.md) | 3 | 16 | 16 | 0 | 0 |
 | [Document](../progress/document.md) | 47 | 1032 | 880 | 12 | 140 |
-| [Drive](../progress/drive.md) | 8 | 164 | 124 | 8 | 32 |
+| [Drive](../progress/drive.md) | 8 | 164 | 131 | 8 | 25 |
 | [Forms](../progress/forms.md) | 41 | 504 | 266 | 0 | 238 |
 | [Gmail](../progress/gmail.md) | 6 | 168 | 167 | 0 | 1 |
 | [HTML](../progress/html.md) | 6 | 39 | 34 | 0 | 5 |
@@ -146,7 +146,33 @@ execute `bash togas.sh` to copy all files to apps script IDE. All tests can be r
 | [URL Fetch](../progress/urlfetch.md) | 2 | 13 | 12 | 0 | 1 |
 | [Utilities](../progress/utilities.md) | 5 | 59 | 59 | 0 | 0 |
 | [XML](../progress/xml.md) | 14 | 149 | 142 | 0 | 7 |
-| **Total** | **420** | **6712** | **4762** | **50** | **1900** |
+| **Total** | **420** | **6712** | **4737** | **50** | **1925** |
+
+# LSN Drive Summary
+
+| Metric | Count |
+| --- | ---: |
+| Completed | 145 |
+| Unimplementable | 19 |
+| Untested | 0 |
+| In Progress | 0 |
+| Not Started | 0 |
+| Total | 164 |
+| Completion (%) | 88.4% |
+
+## By Class
+
+| Class | Completed | Unimplementable | Untested | In Progress | Not Started | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| FolderIterator | 3 | 0 | 0 | 0 | 0 | 3 |
+| Folder | 53 | 3 | 0 | 0 | 0 | 56 |
+| User | 2 | 2 | 0 | 0 | 0 | 4 |
+| FileIterator | 3 | 0 | 0 | 0 | 0 | 3 |
+| Access | 2 | 3 | 0 | 0 | 0 | 5 |
+| DriveApp | 23 | 2 | 0 | 0 | 0 | 25 |
+| Permission | 4 | 3 | 0 | 0 | 0 | 7 |
+| File | 55 | 6 | 0 | 0 | 0 | 61 |
+
 
 ## <img src="../pngs/logo.png" alt="gas-fakes logo" width="50" align="top"> Further Reading
 
@@ -175,6 +201,7 @@ execute `bash togas.sh` to copy all files to apps script IDE. All tests can be r
 - [getting started](../GETTING_STARTED.md) - how to handle authentication for Workspace scopes.
 - [readme](../README.md)
 - [apps script parity](../notes/parity.md)
+- [La Suite numérique drive emulation authentication, and CLI setup](../notes/lsn-setup.md)
 - [omlx setup](../notes/omlx-setup.md)
 - [Natural Language Automation with Gemini Skills & MCP Server](../notes/gemini-skills-mcp.md) - new skills-based agent approach.
 - [Add agent skills to gf_agent](https://ramblings.mcpher.com/add-skills-gf_agent/)

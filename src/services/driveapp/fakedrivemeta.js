@@ -20,6 +20,7 @@ import { getPermissionIterator } from "../../support/fileiterators.js";
 import { improveFileCache } from "../../support/filecache.js";
 import { getSharers } from "../../support/filesharers.js";
 import { slogger } from "../../support/slogger.js";
+import { lsnUnimplementable } from "../../support/lsn/lsnhelpers.js";
 
 /**
  * basic fake File meta data
@@ -338,6 +339,27 @@ export class FakeDriveMeta {
     // This is a simplified version, as setSharing usually affects "anyone" or "domain" permissions.
     // In Drive API v3, it involves managing permissions with types 'anyone' or 'domain'.
 
+    if (this.platform === "lsn") {
+      if (access === Access.ANYONE) {
+        return lsnUnimplementable("Access.ANYONE");
+      }
+      if (access === Access.DOMAIN) {
+        return lsnUnimplementable("Access.DOMAIN");
+      }
+      if (access === Access.DOMAIN_WITH_LINK) {
+        return lsnUnimplementable("Access.DOMAIN_WITH_LINK");
+      }
+      if (permission === Permission.COMMENT) {
+        return lsnUnimplementable("Permission.COMMENT");
+      }
+      if (permission === Permission.ORGANIZER) {
+        return lsnUnimplementable("Permission.ORGANIZER");
+      }
+      if (permission === Permission.FILE_ORGANIZER) {
+        return lsnUnimplementable("Permission.FILE_ORGANIZER");
+      }
+    }
+
     // 1. Determine type based on access
     let type;
     let role;
@@ -448,6 +470,9 @@ export class FakeDriveMeta {
   }
 
   __managePermissions(emails, role, add = true) {
+    if (this.platform === "lsn" && role === "commenter") {
+      return lsnUnimplementable("File.commenters");
+    }
     const arr = is.array(emails) ? emails : [emails];
     const emailAddresses = arr.map((e) =>
       is.string(e) ? e : e?.getEmail?.() || e?.emailAddress || e,

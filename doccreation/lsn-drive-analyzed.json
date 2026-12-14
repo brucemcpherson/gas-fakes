@@ -2,7 +2,7 @@
   "serviceName": "Drive",
   "url": "https://developers.google.com/apps-script/reference/drive",
   "description": "This service lets scripts create, find, and modify files and folders in\nGoogle Drive. Although the built-in Drive service is easier to use, it has some limitations.\n  For the most\n  up-to-date features and support, and to access files or folders in shared drives, use the\n  advanced Drive service.",
-  "analyzedAt": "2026-12-13T16:03:43.004Z",
+  "analyzedAt": "2026-12-14T09:54:38.500Z",
   "repoRoot": "..",
   "lsnDir": "src/support/lsn",
   "testsFile": "test/testlsndrive.js",
@@ -14,19 +14,23 @@
     "src/support/lsn/lsnauth.js",
     "src/support/lsn/lsndrive.js",
     "src/support/lsn/lsnfiles.js",
+    "src/support/lsn/lsnhelpers.js",
     "src/support/lsn/lsnpermissions.js",
     "src/services/driveapp/fakedriveapp.js",
     "src/services/driveapp/fakedrivefile.js",
+    "src/services/driveapp/fakedrivefolder.js",
     "src/support/peeker.js",
-    "src/services/driveapp/fakedrivemeta.js"
+    "src/services/driveapp/fakedrivemeta.js",
+    "src/services/common/fakeuser.js"
   ],
   "summary": {
     "total": 164,
-    "completed": 144,
-    "untested": 2,
+    "completed": 145,
+    "unimplementable": 19,
+    "untested": 0,
     "inProgress": 0,
-    "notStarted": 18,
-    "completionPercent": 87.8
+    "notStarted": 0,
+    "completionPercent": 88.4
   },
   "classes": [
     {
@@ -75,6 +79,7 @@
       "summary": {
         "total": 3,
         "completed": 3,
+        "unimplementable": 0,
         "untested": 0,
         "inProgress": 0,
         "notStarted": 0
@@ -96,7 +101,7 @@
           "matchedSymbol": "FakeDriveMeta.addEditor",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L650"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L675"
         },
         {
           "method": "addEditor(User)",
@@ -108,7 +113,7 @@
           "matchedSymbol": "FakeDriveMeta.addEditor",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L650"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L675"
         },
         {
           "method": "addEditors(String)",
@@ -120,7 +125,7 @@
           "matchedSymbol": "FakeDriveMeta.addEditors",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L664"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L689"
         },
         {
           "method": "addViewer(String)",
@@ -132,7 +137,7 @@
           "matchedSymbol": "FakeDriveMeta.addViewer",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L636"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L661"
         },
         {
           "method": "addViewer(User)",
@@ -144,7 +149,7 @@
           "matchedSymbol": "FakeDriveMeta.addViewer",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L636"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L661"
         },
         {
           "method": "addViewers(String)",
@@ -156,7 +161,7 @@
           "matchedSymbol": "FakeDriveMeta.addViewers",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L629"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L654"
         },
         {
           "method": "createFile(BlobSource)",
@@ -168,7 +173,7 @@
           "matchedSymbol": "LsnFiles.uploadFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L519"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L542"
         },
         {
           "method": "createFile(String,String)",
@@ -180,7 +185,7 @@
           "matchedSymbol": "LsnFiles.uploadFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L519"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L542"
         },
         {
           "method": "createFile(String,String,String)",
@@ -192,7 +197,7 @@
           "matchedSymbol": "LsnFiles.uploadFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L519"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L542"
         },
         {
           "method": "createFolder(String)",
@@ -204,7 +209,7 @@
           "matchedSymbol": "LsnFiles.createDirectory",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L430"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L453"
         },
         {
           "method": "createShortcut(String)",
@@ -213,10 +218,10 @@
           "returnType": "File",
           "returnDescription": "The new shortcut.",
           "methodName": "createShortcut",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "LsnFiles.createShortcut",
+          "tested": true,
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/support/lsn/lsnfiles.js#L610"
         },
         {
           "method": "createShortcutForTargetIdAndResourceKey(String,String)",
@@ -225,10 +230,10 @@
           "returnType": "",
           "returnDescription": "",
           "methodName": "createShortcutForTargetIdAndResourceKey",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "LsnFiles.createShortcutForTargetIdAndResourceKey",
+          "tested": true,
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/support/lsn/lsnfiles.js#L618"
         },
         {
           "method": "getAccess(String)",
@@ -240,7 +245,7 @@
           "matchedSymbol": "FakeDriveMeta.getAccess",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L567"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L592"
         },
         {
           "method": "getAccess(User)",
@@ -252,7 +257,7 @@
           "matchedSymbol": "FakeDriveMeta.getAccess",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L567"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L592"
         },
         {
           "method": "getDateCreated()",
@@ -288,7 +293,7 @@
           "matchedSymbol": "FakeDriveMeta.getEditors",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L240"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L241"
         },
         {
           "method": "getFiles()",
@@ -300,7 +305,7 @@
           "matchedSymbol": "LsnFiles.listFiles",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L131"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L132"
         },
         {
           "method": "getFilesByName(String)",
@@ -312,7 +317,7 @@
           "matchedSymbol": "LsnFiles.list",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L299"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L298"
         },
         {
           "method": "getFilesByType(String)",
@@ -324,7 +329,7 @@
           "matchedSymbol": "LsnFiles.list",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L299"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L298"
         },
         {
           "method": "getFolders()",
@@ -336,7 +341,7 @@
           "matchedSymbol": "LsnFiles.listFiles",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L131"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L132"
         },
         {
           "method": "getFoldersByName(String)",
@@ -348,7 +353,7 @@
           "matchedSymbol": "LsnFiles.list",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L299"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L298"
         },
         {
           "method": "getId()",
@@ -396,7 +401,7 @@
           "matchedSymbol": "FakeDriveMeta.getOwner",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L218"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L219"
         },
         {
           "method": "getParents()",
@@ -456,7 +461,7 @@
           "matchedSymbol": "FakeDriveMeta.getSharingAccess",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L519"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L544"
         },
         {
           "method": "getSharingPermission()",
@@ -468,7 +473,7 @@
           "matchedSymbol": "FakeDriveMeta.getSharingPermission",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L490"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L515"
         },
         {
           "method": "getSize()",
@@ -504,7 +509,7 @@
           "matchedSymbol": "FakeDriveMeta.getViewers",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L232"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L233"
         },
         {
           "method": "isShareableByEditors()",
@@ -516,7 +521,7 @@
           "matchedSymbol": "FakeDriveMeta.isShareableByEditors",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L427"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L449"
         },
         {
           "method": "isStarred()",
@@ -552,7 +557,7 @@
           "matchedSymbol": "LsnFiles.moveFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L772"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L815"
         },
         {
           "method": "removeEditor(String)",
@@ -564,7 +569,7 @@
           "matchedSymbol": "FakeDriveMeta.removeEditor",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L643"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L668"
         },
         {
           "method": "removeEditor(User)",
@@ -576,7 +581,7 @@
           "matchedSymbol": "FakeDriveMeta.removeEditor",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L643"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L668"
         },
         {
           "method": "removeViewer(String)",
@@ -588,7 +593,7 @@
           "matchedSymbol": "FakeDriveMeta.removeViewer",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L657"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L682"
         },
         {
           "method": "removeViewer(User)",
@@ -600,7 +605,7 @@
           "matchedSymbol": "FakeDriveMeta.removeViewer",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L657"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L682"
         },
         {
           "method": "revokePermissions(String)",
@@ -612,7 +617,7 @@
           "matchedSymbol": "FakeDriveMeta.revokePermissions",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L587"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L612"
         },
         {
           "method": "revokePermissions(User)",
@@ -624,7 +629,7 @@
           "matchedSymbol": "FakeDriveMeta.revokePermissions",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L587"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L612"
         },
         {
           "method": "searchFiles(String)",
@@ -636,7 +641,7 @@
           "matchedSymbol": "LsnFiles.list",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L299"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L298"
         },
         {
           "method": "searchFolders(String)",
@@ -648,7 +653,7 @@
           "matchedSymbol": "LsnFiles.list",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L299"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L298"
         },
         {
           "method": "setDescription(String)",
@@ -660,7 +665,7 @@
           "matchedSymbol": "LsnFiles.setDescription",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L737"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L780"
         },
         {
           "method": "setName(String)",
@@ -672,7 +677,7 @@
           "matchedSymbol": "LsnFiles.renameFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L719"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L762"
         },
         {
           "method": "setOwner(String)",
@@ -684,7 +689,7 @@
           "matchedSymbol": "FakeDriveMeta.setOwner",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L609"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L634"
         },
         {
           "method": "setOwner(User)",
@@ -696,7 +701,7 @@
           "matchedSymbol": "FakeDriveMeta.setOwner",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L609"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L634"
         },
         {
           "method": "setSecurityUpdateEnabled(Boolean)",
@@ -708,7 +713,7 @@
           "matchedSymbol": "FakeDriveMeta.setSecurityUpdateEnabled",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L563"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L588"
         },
         {
           "method": "setShareableByEditors(Boolean)",
@@ -720,7 +725,7 @@
           "matchedSymbol": "FakeDriveMeta.setShareableByEditors",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L323"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L324"
         },
         {
           "method": "setSharing(Access,Permission)",
@@ -731,8 +736,8 @@
           "methodName": "setSharing",
           "matchedSymbol": "FakeDriveMeta.setSharing",
           "tested": true,
-          "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L333"
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L334"
         },
         {
           "method": "setStarred(Boolean)",
@@ -744,7 +749,7 @@
           "matchedSymbol": "LsnFiles.setFavorite",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L755"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L798"
         },
         {
           "method": "setTrashed(Boolean)",
@@ -756,15 +761,16 @@
           "matchedSymbol": "LsnFiles.restoreFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L700"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L743"
         }
       ],
       "summary": {
         "total": 56,
-        "completed": 54,
+        "completed": 53,
+        "unimplementable": 3,
         "untested": 0,
         "inProgress": 0,
-        "notStarted": 2
+        "notStarted": 0
       }
     },
     {
@@ -780,10 +786,10 @@
           "returnType": "String|null",
           "returnDescription": "the domain name associated with the user's account",
           "methodName": "getDomain",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "FakeUser.getDomain",
+          "tested": true,
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/services/common/fakeuser.js#L28"
         },
         {
           "method": "getEmail()",
@@ -792,10 +798,10 @@
           "returnType": "String|null",
           "returnDescription": "the user's email's address, or a blank string if the email address is not available",
           "methodName": "getEmail",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "FakeUser.getEmail",
+          "tested": true,
+          "lsn-drive status": "completed",
+          "implementationLink": "src/services/common/fakeuser.js#L22"
         },
         {
           "method": "getName()",
@@ -804,10 +810,10 @@
           "returnType": "String|null",
           "returnDescription": "the user's name, or null if the name is not available",
           "methodName": "getName",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "FakeUser.getName",
+          "tested": true,
+          "lsn-drive status": "completed",
+          "implementationLink": "src/services/common/fakeuser.js#L40"
         },
         {
           "method": "getPhotoUrl()",
@@ -816,18 +822,19 @@
           "returnType": "String|null",
           "returnDescription": "the URL for the user's photo, or null if the photo is not available",
           "methodName": "getPhotoUrl",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "FakeUser.getPhotoUrl",
+          "tested": true,
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/services/common/fakeuser.js#L34"
         }
       ],
       "summary": {
         "total": 4,
-        "completed": 0,
+        "completed": 2,
+        "unimplementable": 2,
         "untested": 0,
         "inProgress": 0,
-        "notStarted": 4
+        "notStarted": 0
       }
     },
     {
@@ -876,6 +883,7 @@
       "summary": {
         "total": 3,
         "completed": 3,
+        "unimplementable": 0,
         "untested": 0,
         "inProgress": 0,
         "notStarted": 0
@@ -893,10 +901,10 @@
           "returnType": "",
           "returnDescription": "",
           "methodName": "ANYONE",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "LsnPermissions.list",
+          "tested": true,
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         },
         {
           "method": "ANYONE_WITH_LINK",
@@ -904,10 +912,10 @@
           "returnType": "",
           "returnDescription": "",
           "methodName": "ANYONE_WITH_LINK",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "LsnPermissions.list",
+          "tested": true,
+          "lsn-drive status": "completed",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         },
         {
           "method": "DOMAIN",
@@ -915,10 +923,10 @@
           "returnType": "",
           "returnDescription": "",
           "methodName": "DOMAIN",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "LsnPermissions.list",
+          "tested": true,
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         },
         {
           "method": "DOMAIN_WITH_LINK",
@@ -926,10 +934,10 @@
           "returnType": "",
           "returnDescription": "",
           "methodName": "DOMAIN_WITH_LINK",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "LsnPermissions.list",
+          "tested": true,
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         },
         {
           "method": "PRIVATE",
@@ -937,18 +945,19 @@
           "returnType": "",
           "returnDescription": "",
           "methodName": "PRIVATE",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "LsnPermissions.list",
+          "tested": true,
+          "lsn-drive status": "completed",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         }
       ],
       "summary": {
         "total": 5,
-        "completed": 0,
+        "completed": 2,
+        "unimplementable": 3,
         "untested": 0,
         "inProgress": 0,
-        "notStarted": 5
+        "notStarted": 0
       }
     },
     {
@@ -967,7 +976,7 @@
           "matchedSymbol": "LsnFiles.listFiles",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L131"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L132"
         },
         {
           "method": "continueFolderIterator(String)",
@@ -979,7 +988,7 @@
           "matchedSymbol": "LsnFiles.listFiles",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L131"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L132"
         },
         {
           "method": "createFile(BlobSource)",
@@ -991,7 +1000,7 @@
           "matchedSymbol": "LsnFiles.uploadFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L519"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L542"
         },
         {
           "method": "createFile(String,String)",
@@ -1003,7 +1012,7 @@
           "matchedSymbol": "LsnFiles.uploadFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L519"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L542"
         },
         {
           "method": "createFile(String,String,String)",
@@ -1015,7 +1024,7 @@
           "matchedSymbol": "LsnFiles.uploadFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L519"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L542"
         },
         {
           "method": "createFolder(String)",
@@ -1027,7 +1036,7 @@
           "matchedSymbol": "LsnFiles.createDirectory",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L430"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L453"
         },
         {
           "method": "createShortcut(String)",
@@ -1036,10 +1045,10 @@
           "returnType": "File",
           "returnDescription": "The new shortcut.",
           "methodName": "createShortcut",
-          "matchedSymbol": "FakeDriveApp.createShortcut",
-          "tested": false,
-          "lsn-drive status": "untested",
-          "implementationLink": "src/services/driveapp/fakedriveapp.js#L177"
+          "matchedSymbol": "LsnFiles.createShortcut",
+          "tested": true,
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/support/lsn/lsnfiles.js#L610"
         },
         {
           "method": "createShortcutForTargetIdAndResourceKey(String,String)",
@@ -1048,10 +1057,10 @@
           "returnType": "",
           "returnDescription": "",
           "methodName": "createShortcutForTargetIdAndResourceKey",
-          "matchedSymbol": "FakeDriveApp.createShortcutForTargetIdAndResourceKey",
-          "tested": false,
-          "lsn-drive status": "untested",
-          "implementationLink": "src/services/driveapp/fakedriveapp.js#L181"
+          "matchedSymbol": "LsnFiles.createShortcutForTargetIdAndResourceKey",
+          "tested": true,
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/support/lsn/lsnfiles.js#L618"
         },
         {
           "method": "enforceSingleParent(Boolean)",
@@ -1075,7 +1084,7 @@
           "matchedSymbol": "LsnFiles.getFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L26"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L27"
         },
         {
           "method": "getFileByIdAndResourceKey(String,String)",
@@ -1099,7 +1108,7 @@
           "matchedSymbol": "LsnFiles.listFiles",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L131"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L132"
         },
         {
           "method": "getFilesByName(String)",
@@ -1111,7 +1120,7 @@
           "matchedSymbol": "LsnFiles.list",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L299"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L298"
         },
         {
           "method": "getFilesByType(String)",
@@ -1123,7 +1132,7 @@
           "matchedSymbol": "LsnFiles.list",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L299"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L298"
         },
         {
           "method": "getFolderById(String)",
@@ -1135,7 +1144,7 @@
           "matchedSymbol": "LsnFiles.getFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L26"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L27"
         },
         {
           "method": "getFolderByIdAndResourceKey(String,String)",
@@ -1159,7 +1168,7 @@
           "matchedSymbol": "LsnFiles.listFiles",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L131"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L132"
         },
         {
           "method": "getFoldersByName(String)",
@@ -1171,7 +1180,7 @@
           "matchedSymbol": "LsnFiles.list",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L299"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L298"
         },
         {
           "method": "getRootFolder()",
@@ -1219,7 +1228,7 @@
           "matchedSymbol": "LsnFiles.list",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L299"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L298"
         },
         {
           "method": "getTrashedFolders()",
@@ -1231,7 +1240,7 @@
           "matchedSymbol": "LsnFiles.list",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L299"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L298"
         },
         {
           "method": "searchFiles(String)",
@@ -1243,7 +1252,7 @@
           "matchedSymbol": "LsnFiles.list",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L299"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L298"
         },
         {
           "method": "searchFolders(String)",
@@ -1255,13 +1264,14 @@
           "matchedSymbol": "LsnFiles.list",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L299"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L298"
         }
       ],
       "summary": {
         "total": 25,
         "completed": 23,
-        "untested": 2,
+        "unimplementable": 2,
+        "untested": 0,
         "inProgress": 0,
         "notStarted": 0
       }
@@ -1278,10 +1288,10 @@
           "returnType": "",
           "returnDescription": "",
           "methodName": "VIEW",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "LsnPermissions.list",
+          "tested": true,
+          "lsn-drive status": "completed",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         },
         {
           "method": "EDIT",
@@ -1289,10 +1299,10 @@
           "returnType": "",
           "returnDescription": "",
           "methodName": "EDIT",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "LsnPermissions.list",
+          "tested": true,
+          "lsn-drive status": "completed",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         },
         {
           "method": "COMMENT",
@@ -1300,10 +1310,10 @@
           "returnType": "",
           "returnDescription": "",
           "methodName": "COMMENT",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "LsnPermissions.list",
+          "tested": true,
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         },
         {
           "method": "OWNER",
@@ -1311,10 +1321,10 @@
           "returnType": "",
           "returnDescription": "",
           "methodName": "OWNER",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "LsnPermissions.list",
+          "tested": true,
+          "lsn-drive status": "completed",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         },
         {
           "method": "ORGANIZER",
@@ -1322,10 +1332,10 @@
           "returnType": "",
           "returnDescription": "",
           "methodName": "ORGANIZER",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "LsnPermissions.list",
+          "tested": true,
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         },
         {
           "method": "FILE_ORGANIZER",
@@ -1333,10 +1343,10 @@
           "returnType": "",
           "returnDescription": "",
           "methodName": "FILE_ORGANIZER",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "LsnPermissions.list",
+          "tested": true,
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         },
         {
           "method": "NONE",
@@ -1344,18 +1354,19 @@
           "returnType": "",
           "returnDescription": "",
           "methodName": "NONE",
-          "matchedSymbol": null,
-          "tested": false,
-          "lsn-drive status": "not started",
-          "implementationLink": null
+          "matchedSymbol": "LsnPermissions.list",
+          "tested": true,
+          "lsn-drive status": "completed",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         }
       ],
       "summary": {
         "total": 7,
-        "completed": 0,
+        "completed": 4,
+        "unimplementable": 3,
         "untested": 0,
         "inProgress": 0,
-        "notStarted": 7
+        "notStarted": 0
       }
     },
     {
@@ -1371,10 +1382,10 @@
           "returnType": "File",
           "returnDescription": "This File, for chaining.",
           "methodName": "addCommenter",
-          "matchedSymbol": "FakeDriveMeta.addCommenter",
+          "matchedSymbol": "LsnPermissions.list",
           "tested": true,
-          "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L671"
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         },
         {
           "method": "addCommenter(User)",
@@ -1383,10 +1394,10 @@
           "returnType": "File",
           "returnDescription": "This File, for chaining.",
           "methodName": "addCommenter",
-          "matchedSymbol": "FakeDriveMeta.addCommenter",
+          "matchedSymbol": "LsnPermissions.list",
           "tested": true,
-          "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L671"
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         },
         {
           "method": "addCommenters(String)",
@@ -1395,10 +1406,10 @@
           "returnType": "File",
           "returnDescription": "This File, for chaining.",
           "methodName": "addCommenters",
-          "matchedSymbol": "FakeDriveMeta.addCommenters",
+          "matchedSymbol": "LsnPermissions.list",
           "tested": true,
-          "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L678"
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         },
         {
           "method": "addEditor(String)",
@@ -1410,7 +1421,7 @@
           "matchedSymbol": "FakeDriveMeta.addEditor",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L650"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L675"
         },
         {
           "method": "addEditor(User)",
@@ -1422,7 +1433,7 @@
           "matchedSymbol": "FakeDriveMeta.addEditor",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L650"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L675"
         },
         {
           "method": "addEditors(String)",
@@ -1434,7 +1445,7 @@
           "matchedSymbol": "FakeDriveMeta.addEditors",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L664"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L689"
         },
         {
           "method": "addViewer(String)",
@@ -1446,7 +1457,7 @@
           "matchedSymbol": "FakeDriveMeta.addViewer",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L636"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L661"
         },
         {
           "method": "addViewer(User)",
@@ -1458,7 +1469,7 @@
           "matchedSymbol": "FakeDriveMeta.addViewer",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L636"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L661"
         },
         {
           "method": "addViewers(String)",
@@ -1470,7 +1481,7 @@
           "matchedSymbol": "FakeDriveMeta.addViewers",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L629"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L654"
         },
         {
           "method": "getAccess(String)",
@@ -1482,7 +1493,7 @@
           "matchedSymbol": "FakeDriveMeta.getAccess",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L567"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L592"
         },
         {
           "method": "getAccess(User)",
@@ -1494,7 +1505,7 @@
           "matchedSymbol": "FakeDriveMeta.getAccess",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L567"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L592"
         },
         {
           "method": "getAs(String)",
@@ -1518,7 +1529,7 @@
           "matchedSymbol": "LsnFiles.downloadFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L791"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L834"
         },
         {
           "method": "getDateCreated()",
@@ -1554,7 +1565,7 @@
           "matchedSymbol": "LsnFiles.getDownloadUrl",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L74"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L75"
         },
         {
           "method": "getEditors()",
@@ -1566,7 +1577,7 @@
           "matchedSymbol": "FakeDriveMeta.getEditors",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L240"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L241"
         },
         {
           "method": "getId()",
@@ -1626,7 +1637,7 @@
           "matchedSymbol": "FakeDriveMeta.getOwner",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L218"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L219"
         },
         {
           "method": "getParents()",
@@ -1686,7 +1697,7 @@
           "matchedSymbol": "FakeDriveMeta.getSharingAccess",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L519"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L544"
         },
         {
           "method": "getSharingPermission()",
@@ -1698,7 +1709,7 @@
           "matchedSymbol": "FakeDriveMeta.getSharingPermission",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L490"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L515"
         },
         {
           "method": "getSize()",
@@ -1782,7 +1793,7 @@
           "matchedSymbol": "FakeDriveMeta.getViewers",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L232"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L233"
         },
         {
           "method": "isShareableByEditors()",
@@ -1794,7 +1805,7 @@
           "matchedSymbol": "FakeDriveMeta.isShareableByEditors",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L427"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L449"
         },
         {
           "method": "isStarred()",
@@ -1830,7 +1841,7 @@
           "matchedSymbol": "LsnFiles.copy",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L611"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L654"
         },
         {
           "method": "makeCopy(Folder)",
@@ -1842,7 +1853,7 @@
           "matchedSymbol": "LsnFiles.copy",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L611"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L654"
         },
         {
           "method": "makeCopy(String)",
@@ -1854,7 +1865,7 @@
           "matchedSymbol": "LsnFiles.copy",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L611"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L654"
         },
         {
           "method": "makeCopy(String,Folder)",
@@ -1866,7 +1877,7 @@
           "matchedSymbol": "LsnFiles.copy",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L611"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L654"
         },
         {
           "method": "moveTo(Folder)",
@@ -1878,7 +1889,7 @@
           "matchedSymbol": "LsnFiles.moveFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L772"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L815"
         },
         {
           "method": "removeCommenter(String)",
@@ -1887,10 +1898,10 @@
           "returnType": "File",
           "returnDescription": "This File, for chaining.",
           "methodName": "removeCommenter",
-          "matchedSymbol": "FakeDriveMeta.removeCommenter",
+          "matchedSymbol": "LsnPermissions.list",
           "tested": true,
-          "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L685"
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         },
         {
           "method": "removeCommenter(User)",
@@ -1899,10 +1910,10 @@
           "returnType": "File",
           "returnDescription": "This File, for chaining.",
           "methodName": "removeCommenter",
-          "matchedSymbol": "FakeDriveMeta.removeCommenter",
+          "matchedSymbol": "LsnPermissions.list",
           "tested": true,
-          "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L685"
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/support/lsn/lsnpermissions.js#L166"
         },
         {
           "method": "removeEditor(String)",
@@ -1914,7 +1925,7 @@
           "matchedSymbol": "FakeDriveMeta.removeEditor",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L643"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L668"
         },
         {
           "method": "removeEditor(User)",
@@ -1926,7 +1937,7 @@
           "matchedSymbol": "FakeDriveMeta.removeEditor",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L643"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L668"
         },
         {
           "method": "removeViewer(String)",
@@ -1938,7 +1949,7 @@
           "matchedSymbol": "FakeDriveMeta.removeViewer",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L657"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L682"
         },
         {
           "method": "removeViewer(User)",
@@ -1950,7 +1961,7 @@
           "matchedSymbol": "FakeDriveMeta.removeViewer",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L657"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L682"
         },
         {
           "method": "revokePermissions(String)",
@@ -1962,7 +1973,7 @@
           "matchedSymbol": "FakeDriveMeta.revokePermissions",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L587"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L612"
         },
         {
           "method": "revokePermissions(User)",
@@ -1974,7 +1985,7 @@
           "matchedSymbol": "FakeDriveMeta.revokePermissions",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L587"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L612"
         },
         {
           "method": "setContent(String)",
@@ -1986,7 +1997,7 @@
           "matchedSymbol": "LsnFiles.uploadFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L519"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L542"
         },
         {
           "method": "setDescription(String)",
@@ -1998,7 +2009,7 @@
           "matchedSymbol": "LsnFiles.setDescription",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L737"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L780"
         },
         {
           "method": "setName(String)",
@@ -2010,7 +2021,7 @@
           "matchedSymbol": "LsnFiles.renameFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L719"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L762"
         },
         {
           "method": "setOwner(String)",
@@ -2022,7 +2033,7 @@
           "matchedSymbol": "FakeDriveMeta.setOwner",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L609"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L634"
         },
         {
           "method": "setOwner(User)",
@@ -2034,7 +2045,7 @@
           "matchedSymbol": "FakeDriveMeta.setOwner",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L609"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L634"
         },
         {
           "method": "setSecurityUpdateEnabled(Boolean)",
@@ -2046,7 +2057,7 @@
           "matchedSymbol": "FakeDriveMeta.setSecurityUpdateEnabled",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L563"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L588"
         },
         {
           "method": "setShareableByEditors(Boolean)",
@@ -2058,7 +2069,7 @@
           "matchedSymbol": "FakeDriveMeta.setShareableByEditors",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L323"
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L324"
         },
         {
           "method": "setSharing(Access,Permission)",
@@ -2069,8 +2080,8 @@
           "methodName": "setSharing",
           "matchedSymbol": "FakeDriveMeta.setSharing",
           "tested": true,
-          "lsn-drive status": "completed",
-          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L333"
+          "lsn-drive status": "unimplementable",
+          "implementationLink": "src/services/driveapp/fakedrivemeta.js#L334"
         },
         {
           "method": "setStarred(Boolean)",
@@ -2082,7 +2093,7 @@
           "matchedSymbol": "LsnFiles.setFavorite",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L755"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L798"
         },
         {
           "method": "setTrashed(Boolean)",
@@ -2094,12 +2105,13 @@
           "matchedSymbol": "LsnFiles.restoreFile",
           "tested": true,
           "lsn-drive status": "completed",
-          "implementationLink": "src/support/lsn/lsnfiles.js#L700"
+          "implementationLink": "src/support/lsn/lsnfiles.js#L743"
         }
       ],
       "summary": {
         "total": 61,
-        "completed": 61,
+        "completed": 55,
+        "unimplementable": 6,
         "untested": 0,
         "inProgress": 0,
         "notStarted": 0

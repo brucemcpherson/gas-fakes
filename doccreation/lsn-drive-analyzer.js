@@ -41,10 +41,24 @@ const GAS_CLASS_TO_LSN_CLASSES = {
     "FakeDriveApp",
     "Peeker",
   ],
-  File: ["LsnFiles", "LsnDrive", "FakeDriveFile", "FakeDriveMeta"],
-  Folder: ["LsnFiles", "LsnDrive", "FakeDriveMeta"],
+  File: [
+    "LsnPermissions",
+    "LsnFiles",
+    "LsnDrive",
+    "FakeDriveFile",
+    "FakeDriveMeta",
+  ],
+  Folder: [
+    "LsnFiles",
+    "LsnDrive",
+    "FakeDriveFolder",
+    "FakeDriveMeta",
+  ],
   FileIterator: ["FileIterator", "Peeker"],
   FolderIterator: ["FolderIterator", "Peeker"],
+  User: ["FakeUser"],
+  Access: ["LsnPermissions", "Access"],
+  Permission: ["LsnPermissions", "Permission"],
 };
 
 const extractMethodName = (signature = "") => {
@@ -95,8 +109,22 @@ const isMethodStubbed = (methodNode, sourceText) => {
   return /\/\/\s*(TODO|FIXME|STUB|NOT IMPLEMENTED)\b/i.test(bodySnippet);
 };
 
-// Collects all @mapsTo / @driveMethod targets from comments immediately preceding a node
-const getMappedTargets = (node, comments, sourceText) => {
+const isMethodUnimplementable = (methodNode) => {
+  let unimplementable = false;
+  walk.simple(methodNode.value.body, {
+    CallExpression(callNode) {
+      const calleeName =
+        callNode.callee?.name || callNode.callee?.property?.name || "";
+      if (/^lsnUnimplementable$/i.test(calleeName)) {
+        unimplementable = true;
+      }
+    },
+  });
+  return unimplementable;
+};
+
+// Collects all targets matching a JSDoc tag regex from comments immediately preceding a node
+const getTagTargets = (node, comments, sourceText, regex) => {
   const preceding = comments
     .filter((c) => c.end <= node.start)
     .sort((a, b) => a.end - b.end);
@@ -114,13 +142,30 @@ const getMappedTargets = (node, comments, sourceText) => {
 
   const combinedText = attached.map((c) => c.value).join("\n");
   const targets = [];
-  const regex = /@(?:mapsTo|driveMethod)\s+([A-Za-z_$][\w$]*)/gi;
   let match;
   while ((match = regex.exec(combinedText)) !== null) {
     targets.push(match[1]);
   }
   return targets;
 };
+
+// Collects all @mapsTo / @driveMethod targets from comments immediately preceding a node
+const getMappedTargets = (node, comments, sourceText) =>
+  getTagTargets(
+    node,
+    comments,
+    sourceText,
+    /@(?:mapsTo|driveMethod)\s+([A-Za-z_$][\w$]*)/gi,
+  );
+
+// Collects all @lsnUnimplementable targets from comments immediately preceding a node
+const getUnimplementableTargets = (node, comments, sourceText) =>
+  getTagTargets(
+    node,
+    comments,
+    sourceText,
+    /@lsnUnimplementable\s+([A-Za-z_$][\w$]*)/gi,
+  );
 
 const parseClassMethods = (files) => {
   const byLsnClass = new Map();
@@ -163,8 +208,14 @@ const parseClassMethods = (files) => {
             entries.push({
               name,
               mappedTargets: getMappedTargets(methodNode, comments, content),
+              unimplementableTargets: getUnimplementableTargets(
+                methodNode,
+                comments,
+                content,
+              ),
               line: methodNode.loc?.start?.line || 1,
               stubbed: isMethodStubbed(methodNode, content),
+              unimplementableCall: isMethodUnimplementable(methodNode),
               relPath,
             });
           },
@@ -236,18 +287,28 @@ const findMatchInLsnClasses = (
     const direct = methods.find((m) => m.name === targetMethodName);
     const tagged =
       !direct && methods.find((m) => m.mappedTargets.includes(targetMethodName));
-    const match = direct || tagged;
+    const unimplTagged =
+      !direct &&
+      !tagged &&
+      methods.find((m) => m.unimplementableTargets.includes(targetMethodName));
+    const match = direct || tagged || unimplTagged;
 
     if (match) {
       const candidateNames = [
         targetMethodName,
         match.name,
         ...(match.mappedTargets || []),
+        ...(match.unimplementableTargets || []),
       ];
       const isTested = candidateNames.some((sym) => testedSymbols.has(sym));
+      const isUnimplementable =
+        match.unimplementableTargets?.includes(targetMethodName) ||
+        (match.name === targetMethodName && match.unimplementableCall);
 
       let status;
-      if (match.stubbed) {
+      if (isUnimplementable) {
+        status = isTested ? "unimplementable" : "untested";
+      } else if (match.stubbed) {
         status = "in progress";
       } else if (!isTested) {
         status = "untested";
@@ -299,6 +360,7 @@ const filesToScan = collectJsFiles(lsnDir);
 const driveAppImplFiles = [
   path.join(repoRoot, "src/services/driveapp/fakedriveapp.js"),
   path.join(repoRoot, "src/services/driveapp/fakedrivefile.js"),
+  path.join(repoRoot, "src/services/driveapp/fakedrivefolder.js"),
 ];
 for (const implFile of driveAppImplFiles) {
   if (fs.existsSync(implFile) && !filesToScan.includes(implFile)) {
@@ -310,6 +372,7 @@ if (includeShared) {
   const sharedPaths = [
     path.join(repoRoot, "src/support/peeker.js"),
     path.join(repoRoot, "src/services/driveapp/fakedrivemeta.js"),
+    path.join(repoRoot, "src/services/common/fakeuser.js"),
   ];
   for (const sharedPath of sharedPaths) {
     if (fs.existsSync(sharedPath) && !filesToScan.includes(sharedPath)) {
@@ -323,6 +386,7 @@ const testedSymbols = collectTestedSymbols(testsPath);
 
 let total = 0;
 let completed = 0;
+let unimplementable = 0;
 let untested = 0;
 let inProgress = 0;
 let notStarted = 0;
@@ -342,6 +406,7 @@ const analyzedClasses = (driveService.classes || []).map((cls) => {
 
     total += 1;
     if (status === "completed") completed += 1;
+    else if (status === "unimplementable") unimplementable += 1;
     else if (status === "untested") untested += 1;
     else if (status === "in progress") inProgress += 1;
     else notStarted += 1;
@@ -362,6 +427,9 @@ const analyzedClasses = (driveService.classes || []).map((cls) => {
       total: methods.length,
       completed: methods.filter((m) => m["lsn-drive status"] === "completed")
         .length,
+      unimplementable: methods.filter(
+        (m) => m["lsn-drive status"] === "unimplementable",
+      ).length,
       untested: methods.filter((m) => m["lsn-drive status"] === "untested")
         .length,
       inProgress: methods.filter((m) => m["lsn-drive status"] === "in progress")
@@ -386,6 +454,7 @@ const output = {
   summary: {
     total,
     completed,
+    unimplementable,
     untested,
     inProgress,
     notStarted,
@@ -399,5 +468,5 @@ const output = {
 fs.mkdirSync(path.dirname(outJsonPath), { recursive: true });
 fs.writeFileSync(outJsonPath, JSON.stringify(output, null, 2));
 console.log(
-  `[lsn-drive-analyzer] ${completed}/${total} completed (${output.summary.completionPercent}%), ${untested} untested -> ${path.relative(process.cwd(), outJsonPath)}`,
+  `[lsn-drive-analyzer] ${completed}/${total} completed (${output.summary.completionPercent}%), ${unimplementable} unimplementable, ${untested} untested -> ${path.relative(process.cwd(), outJsonPath)}`,
 );

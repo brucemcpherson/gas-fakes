@@ -281,7 +281,7 @@ export async function initializeConfiguration(options = {}) {
       const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
       manifestScopes = manifest.oauthScopes || [];
       console.log(`...discovered ${manifestScopes.length} scopes in ${responses.GF_MANIFEST_PATH}`);
-      
+
       // Check for JDBC or Cloud SQL usage (simplified check)
       const manifestContent = fs.readFileSync(manifestPath, "utf8");
       if (manifestContent.includes("jdbc:google:") || manifestContent.includes("Jdbc.")) {
@@ -296,7 +296,7 @@ export async function initializeConfiguration(options = {}) {
   const hasJdbc = manifestHasCloudSql || Object.keys(existingConfig).some(k => k.includes("DATABASE_URL"));
   if (hasJdbc) {
     console.log("\n--- Configuring Database & Cloud SQL Auth Proxy ---");
-    
+
     // Check if proxy is installed
     let proxyInstalled = false;
     try {
@@ -402,7 +402,7 @@ export async function initializeConfiguration(options = {}) {
         message: "Enter path to OAuth client credentials JSON (optional, required for Workspace scopes with ADC)",
         initial: existingConfig.CLIENT_CREDENTIAL_FILE || "",
       }
-      ];
+    ];
 
     const googleResponses = await prompts(googleQuestions);
     if (typeof googleResponses.GOOGLE_CLOUD_PROJECT === "undefined") {
@@ -502,7 +502,6 @@ export async function initializeConfiguration(options = {}) {
             } catch (e) {
               console.error(`...failed to dynamically assign permissions: ${e.message}`);
               console.warn("...attempting fallback to standard IDs...");
-              // (Keep the previous fallback logic here if discovery fails entirely)
             }
           }
         }
@@ -573,13 +572,13 @@ export async function initializeConfiguration(options = {}) {
         type: "text",
         name: "LSN_DRIVE_API_URL",
         message: "Enter your LSN Drive API URL",
-        initial: existingConfig.LSN_DRIVE_API_URL || "http://localhost:8070",
+        initial: existingConfig.LSN_DRIVE_API_URL || "http://localhost:8071",
       },
       {
         type: "text",
         name: "LSN_KEYCLOAK_TOKEN_URL",
         message: "Enter your LSN Keycloak token URL",
-        initial: existingConfig.LSN_KEYCLOAK_TOKEN_URL || "",
+        initial: existingConfig.LSN_KEYCLOAK_TOKEN_URL || "http://localhost:8083/realms/drive/protocol/openid-connect/token",
       },
       {
         type: "text",
@@ -596,8 +595,56 @@ export async function initializeConfiguration(options = {}) {
       {
         type: "text",
         name: "LSN_SUBJECT",
-        message: "Enter LSN user email/UUID to impersonate (optional, leave blank for service account)",
+        message: "Enter LSN user email/UUID to impersonate (optional, unlikley but leave blank for service account only)",
         initial: existingConfig.LSN_SUBJECT || "",
+      },
+      {
+        type: "text",
+        name: "LSN_RUSTFS_ENDPOINT",
+        message: "LSN RustFS endpoint for local /media/ download fallback (if object store is local)",
+        initial: existingConfig.LSN_RUSTFS_ENDPOINT || "http://localhost:9000",
+      },
+      {
+        type: "text",
+        name: "AWS_S3_DOMAIN_REPLACE",
+        message: "S3 domain replacement URL for local RustFS fallback (optional)",
+        initial: existingConfig.AWS_S3_DOMAIN_REPLACE || existingConfig.LSN_RUSTFS_ENDPOINT || "http://localhost:9000",
+      },
+      {
+        type: "text",
+        name: "AWS_STORAGE_BUCKET_NAME",
+        message: "S3/RustFS bucket name (optional)",
+        initial: existingConfig.AWS_STORAGE_BUCKET_NAME || "drive-media-storage",
+      },
+      {
+        type: "text",
+        name: "AWS_S3_REGION_NAME",
+        message: "S3/RustFS region name (optional)",
+        initial: existingConfig.AWS_S3_REGION_NAME || "eu-east-1",
+      },
+      {
+        type: "text",
+        name: "AWS_S3_ACCESS_KEY_ID",
+        message: "AWS/S3 access key ID for RustFS fallback (optional)",
+        initial: existingConfig.AWS_S3_ACCESS_KEY_ID || existingConfig.RUSTFS_ACCESS_KEY || "",
+      },
+      {
+        type: "password",
+        name: "AWS_S3_SECRET_ACCESS_KEY",
+        message: "AWS/S3 secret access key for RustFS fallback (optional)",
+        initial: existingConfig.AWS_S3_SECRET_ACCESS_KEY || existingConfig.RUSTFS_SECRET_KEY || "",
+      },
+      {
+        type: "text",
+        name: "RUSTFS_ACCESS_KEY",
+        message: "RustFS access key (optional)",
+        initial: existingConfig.RUSTFS_ACCESS_KEY || existingConfig.AWS_S3_ACCESS_KEY_ID || "drive",
+      },
+      {
+        type: "password",
+        name: "RUSTFS_SECRET_KEY",
+        message: "RustFS secret key (optional)",
+        initial: existingConfig.RUSTFS_SECRET_KEY || existingConfig.AWS_S3_SECRET_ACCESS_KEY || "password",
       },
     ];
     const lsnResponses = await prompts(lsnQuestions);
@@ -845,12 +892,12 @@ export async function initializeConfiguration(options = {}) {
  * Handles the 'auth' command to authenticate with configured backends.
  */
 export async function authenticateUser(options = {}) {
-  const envPath = path.join(process.cwd(), ".env");
+  const envPath = path.resolve(process.cwd(), options.env || "./.env");
   if (!fs.existsSync(envPath)) {
     console.error(`Error: .env file not found at '${envPath}'`);
     process.exit(1);
   }
-  dotenv.config({ path: envPath, quiet: true });
+  dotenv.config({ path: envPath, quiet: true, override: true });
 
   const { scriptId, source } = getScriptIdInfo();
   console.log(`...using scriptId: ${scriptId} (source: ${source})`);
@@ -906,7 +953,7 @@ export async function authenticateUser(options = {}) {
       const missingLsnVars = requiredLsnVars.filter((name) => !process.env[name]);
       if (missingLsnVars.length > 0) {
         console.error(`Error: Missing LSN environment variables in .env: ${missingLsnVars.join(", ")}`);
-        continue;
+        process.exit(1);
       }
 
       try {
@@ -922,6 +969,18 @@ export async function authenticateUser(options = {}) {
         const me = await lsnDrive.getEffectiveUser();
         console.log("Successfully authenticated with La Suite Numérique (LSN).");
         console.log(`...Connected as: ${me.full_name || me.short_name || me.email} (${me.email})`);
+
+        const rustFsEndpoint = process.env.LSN_RUSTFS_ENDPOINT || process.env.AWS_S3_DOMAIN_REPLACE;
+        const bucketName = process.env.AWS_STORAGE_BUCKET_NAME;
+        const hasRustFsCreds = Boolean(
+          (process.env.AWS_S3_ACCESS_KEY_ID && process.env.AWS_S3_SECRET_ACCESS_KEY) ||
+          (process.env.RUSTFS_ACCESS_KEY && process.env.RUSTFS_SECRET_KEY)
+        );
+        if (rustFsEndpoint || bucketName || hasRustFsCreds) {
+          console.log(
+            `...RustFS/S3 fallback: endpoint=${rustFsEndpoint || "unset"}, bucket=${bucketName || "unset"}, creds=${hasRustFsCreds ? "configured" : "missing"}`
+          );
+        }
       } catch (err) {
         console.error(`LSN authentication failed: ${err.message}`);
         process.exit(1);
@@ -997,21 +1056,21 @@ export async function authenticateUser(options = {}) {
         ...(EXTRA_SCOPES || "").split(","),
       ])).filter(s => s).join(",");
 
-      let adcScopes = AUTH_TYPE === "dwd" 
+      let adcScopes = AUTH_TYPE === "dwd"
         ? Array.from(new Set((DEFAULT_SCOPES || "").split(","))).filter(s => s).join(",")
         : scopes;
 
       const hasClientId = CLIENT_CREDENTIAL_FILE && fs.existsSync(path.resolve(process.cwd(), CLIENT_CREDENTIAL_FILE));
       if (AUTH_TYPE !== "dwd" && !hasClientId) {
         const scopeList = adcScopes.split(",");
-        const workspaceScopes = scopeList.filter(s => 
-          s.includes("auth/drive") || 
-          s.includes("auth/spreadsheets") || 
-          s.includes("auth/documents") || 
+        const workspaceScopes = scopeList.filter(s =>
+          s.includes("auth/drive") ||
+          s.includes("auth/spreadsheets") ||
+          s.includes("auth/documents") ||
           s.includes("auth/forms") ||
           s.includes("auth/presentations")
         );
-        
+
         if (workspaceScopes.length > 0) {
           console.warn(`\n\x1b[1;33mWarning: Workspace scopes (${workspaceScopes.map(s => s.split("/").pop()).join(", ")}) requested with ADC and no CLIENT_CREDENTIAL_FILE. This is expected to be blocked by Google.\x1b[0m`);
         }

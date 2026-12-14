@@ -1,4 +1,5 @@
 import { minFields, isFolder, notYetImplemented } from '../../support/helpers.js'
+import { isLsnPlatform, lsnUnimplementable } from '../../support/lsn/lsnhelpers.js'
 import { Utils } from '../../support/utils.js'
 import { settleAsBlob } from "../utilities/fakeblob.js"
 import { Syncit } from "../../support/syncit.js"
@@ -61,6 +62,9 @@ class FakeFolderApp {
 
 
   createShortcut({ targetId, resourceKey, file = {} }) {
+    if (isLsnPlatform()) {
+      return lsnUnimplementable("createShortcut")
+    }
     const target = Drive.Files.get(targetId, { fields: 'name' })
     return this.createFile({
       nargs: 2,
@@ -78,6 +82,9 @@ class FakeFolderApp {
   }
 
   createShortcutForTargetIdAndResourceKey({ targetId, resourceKey, file = {} }) {
+    if (isLsnPlatform()) {
+      return lsnUnimplementable("createShortcutForTargetIdAndResourceKey")
+    }
     return this.createShortcut({ targetId, resourceKey, file })
   }
 
