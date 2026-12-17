@@ -1,0 +1,15 @@
+{
+  "name": "lsn",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "rusty.js",
+  "dependencies": {
+    "@mcpher/gas-fakes": "file:../"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

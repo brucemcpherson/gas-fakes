@@ -1,0 +1,18 @@
+services:
+  grist:
+    image: gristlabs/grist-oss:latest
+    container_name: grist
+    restart: unless-stopped
+    ports:
+      - "8484:8484"
+    volumes:
+      - ./persist:/persist
+    environment:
+      - GRIST_SESSION_SECRET=headless-gas-fakes-doesnt-need-this
+    networks:
+      - drive_default
+
+networks:
+  drive_default:
+    external: true
+    name: drive_default

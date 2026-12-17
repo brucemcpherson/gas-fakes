@@ -37,6 +37,7 @@
   "scripts": {
     "pub": "npm publish --access public",
     "includes": "node ./doccreation/include-docs.js",
+    "progress:lsn-grist": "cd ./doccreation && bash pipeline-lsn-spreadsheet-grist.sh",
     "progress:lsn": "cd ./doccreation && bash pipeline-lsn-drive.sh",
     "progress": "cd ./doccreation && bash pipeline.sh",
     "docs": "npm run includes && npm run progress && npm run gf_agent",
