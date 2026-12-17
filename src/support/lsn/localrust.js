@@ -1,32 +1,13 @@
-import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import {
+  GetObjectCommand,
+  PutObjectCommand,
+  S3Client,
+} from "@aws-sdk/client-s3";
+import { getLsnRustFsEnv } from "./lsnauth.js";
 
-export const downloadFromLocalRustFs = async (meta, resolvedTarget) => {
-  const endpoint =
-    process.env.AWS_S3_DOMAIN_REPLACE ||
-    process.env.LSN_RUSTFS_ENDPOINT ||
-    "http://localhost:9000";
-  const bucket =
-    process.env.AWS_STORAGE_BUCKET_NAME || "drive-media-storage";
-  const region = process.env.AWS_S3_REGION_NAME || "eu-east-1";
-  const accessKeyId =
-    process.env.AWS_S3_ACCESS_KEY_ID ||
-    process.env.RUSTFS_ACCESS_KEY ||
-    "drive";
-  const secretAccessKey =
-    process.env.AWS_S3_SECRET_ACCESS_KEY ||
-    process.env.RUSTFS_SECRET_KEY ||
-    "password";
-
-  // Prefer meta.file_key; fallback to stripping leading /media/ from pathname if needed
-  const parsed = new URL(resolvedTarget);
-  const keyFromMeta =
-    typeof meta.file_key === "string" && meta.file_key.length > 0
-      ? decodeURIComponent(meta.file_key.replace(/^\/+/, ""))
-      : null;
-  const keyFromPath = decodeURIComponent(
-    parsed.pathname.replace(/^\/media\//, ""),
-  );
-  const key = keyFromMeta || keyFromPath;
+const createRustFsClient = () => {
+  const { endpoint, bucket, region, accessKeyId, secretAccessKey } =
+    getLsnRustFsEnv();
 
   const client = new S3Client({
     region,
@@ -34,6 +15,57 @@ export const downloadFromLocalRustFs = async (meta, resolvedTarget) => {
     forcePathStyle: true,
     credentials: { accessKeyId, secretAccessKey },
   });
+
+  return { client, bucket };
+};
+
+const resolveObjectKey = (meta, resolvedTarget = null) => {
+  const rawItem = meta?.__platformCustom || meta || {};
+  const rawKey =
+    (typeof meta?.file_key === "string" && meta.file_key) ||
+    (typeof rawItem?.file_key === "string" && rawItem.file_key) ||
+    (typeof rawItem?.key === "string" && rawItem.key) ||
+    null;
+
+  if (rawKey) {
+    return decodeURIComponent(rawKey.replace(/^\/+/, ""));
+  }
+
+  const itemId = rawItem?.id || meta?.id;
+  const filename =
+    rawItem?.filename ||
+    rawItem?.title ||
+    meta?.name ||
+    (resolvedTarget
+      ? decodeURIComponent(new URL(resolvedTarget).pathname.split("/").pop() || "")
+      : "");
+
+  if (itemId && filename) {
+    return `item/${itemId}/${filename}`;
+  }
+
+  if (resolvedTarget) {
+    const parsed = new URL(resolvedTarget);
+    if (parsed.pathname.startsWith("/media/item/")) {
+      return decodeURIComponent(parsed.pathname.replace(/^\/media\//, ""));
+    }
+    if (parsed.pathname.startsWith("/media/")) {
+      return decodeURIComponent(parsed.pathname.replace(/^\/media\//, ""));
+    }
+  }
+
+  return null;
+};
+
+export const downloadFromLocalRustFs = async (meta, resolvedTarget) => {
+  const { client, bucket } = createRustFsClient();
+  const key = resolveObjectKey(meta, resolvedTarget);
+
+  if (!key) {
+    throw new Error(
+      `Unable to resolve RustFS object key for item ${meta?.id || "unknown"}`,
+    );
+  }
 
   const res = await client.send(
     new GetObjectCommand({ Bucket: bucket, Key: key }),
@@ -43,7 +75,6 @@ export const downloadFromLocalRustFs = async (meta, resolvedTarget) => {
     return Buffer.alloc(0);
   }
 
-  // AWS SDK v3 Body in Node is a stream with transformToByteArray()
   if (typeof res.Body.transformToByteArray === "function") {
     const bytes = await res.Body.transformToByteArray();
     return Buffer.from(bytes);
@@ -54,4 +85,29 @@ export const downloadFromLocalRustFs = async (meta, resolvedTarget) => {
     chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
   }
   return Buffer.concat(chunks);
-}
+};
+
+export const uploadToLocalRustFs = async (
+  meta,
+  buffer,
+  mimeType = "application/octet-stream",
+) => {
+  const key = resolveObjectKey(meta);
+  if (!key) {
+    return null;
+  }
+
+  const { client, bucket } = createRustFsClient();
+  const payload = Buffer.isBuffer(buffer) ? buffer : Buffer.from(buffer || "");
+
+  await client.send(
+    new PutObjectCommand({
+      Bucket: bucket,
+      Key: key,
+      Body: payload,
+      ContentType: mimeType,
+    }),
+  );
+
+  return { bucket, key, size: payload.length };
+};

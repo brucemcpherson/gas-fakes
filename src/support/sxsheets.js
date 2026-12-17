@@ -2,7 +2,7 @@ import { sxRetry } from './sxretry.js';
 import { getSheetsApiClient } from '../services/advsheets/shapis.js';
 import { ExcelHandler } from './msgraph/excelhandler.js';
 import { handleCodaSheets } from "./coda/codasheets.js";
-import { newGristHandler } from "./grist/handlegrist.js";
+import { newLsnSheetHandler } from "./lsnsheets/lsnsheethandler.js";
 
 export const sxSheets = async (
   Auth,
@@ -11,7 +11,7 @@ export const sxSheets = async (
   const platform = Auth.getPlatform();
 
   if (platform === "lsn") {
-    const handler = newGristHandler(Auth);
+    const handler = newLsnSheetHandler(Auth);
     if (method === "closeSession") {
       return handler.closeSession(params.spreadsheetId);
     }

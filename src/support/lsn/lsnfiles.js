@@ -1,7 +1,7 @@
 import got from "got";
 import { Proxies } from "../proxies.js";
 import { isFolder } from "../helpers.js";
-import { downloadFromLocalRustFs } from "./localrust.js";
+import { downloadFromLocalRustFs, uploadToLocalRustFs } from "./localrust.js";
 import { lsnUnimplementable } from "./lsnhelpers.js";
 
 /**
@@ -352,9 +352,7 @@ export class LsnFiles {
           ? body
           : body.results || body.items || body.data || [];
         if (!raw.length) break;
-        trashItems.push(
-          ...raw.map((item) => this.drive.translateFile(item)),
-        );
+        trashItems.push(...raw.map((item) => this.drive.translateFile(item)));
         if (!body.next) break;
         page += 1;
       }
@@ -547,6 +545,23 @@ export class LsnFiles {
 
     if (fileId) {
       const existing = await this.getFile(fileId);
+      const targetName = name || existing?.name || "Untitled";
+      const targetMime = mimeType || existing?.mimeType || resolvedMime;
+
+      const overwritten = await uploadToLocalRustFs(
+        existing,
+        buffer,
+        targetMime,
+      );
+
+      if (overwritten) {
+        if (name && existing?.name && name !== existing.name) {
+          return this.renameFile(fileId, name);
+        }
+        return this.getFile(fileId);
+      }
+
+      // Fallback when file_key is unavailable: create replacement without deleting existing item
       const rawPath = existing?.__platformCustom?.path;
       const pathParentId =
         typeof rawPath === "string" && rawPath.includes(".")
@@ -564,29 +579,17 @@ export class LsnFiles {
         ? await this.drive.resolveParentId(existingParentId)
         : await this.drive.getMainWorkspaceId();
 
-      const targetName = name || existing?.name || "Untitled";
-      const targetMime = mimeType || existing?.mimeType || resolvedMime;
       const endpoint = targetParent
         ? `/external_api/v1.0/items/${targetParent}/children/`
         : `/external_api/v1.0/items/`;
 
-      const replacement = await this._presignUpload(
+      return this._presignUpload(
         endpoint,
         targetName,
         buffer,
         targetMime,
         targetParent,
       );
-
-      if (replacement?.id && String(replacement.id) !== String(fileId)) {
-        try {
-          await this.deleteFile(fileId);
-        } catch (_) {
-          // Best-effort cleanup of replaced item
-        }
-      }
-
-      return replacement;
     }
 
     const actualParentId = await this.drive.resolveParentId(parentId);

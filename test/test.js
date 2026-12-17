@@ -81,7 +81,7 @@ import { testDwdRefresh } from "./testdwdrefresh.js";
 import { testKSuiteDrive } from "./testksuitedrive.js";
 import { testKSuiteDriveSharing } from "./testksuitedrivesharing.js";
 import { testLsnDrive } from "./testlsndrive.js";
-import { testLsnSheetsGrist } from "./testlsnsheetsgrist.js";
+import { testLsnSheets } from "./testlsnsheets.js";
 import { testMsGraphDrive } from "./testmsgraphdrive.js";
 import { testMsGraphExcel } from "./testmsgraphexcel.js";
 import { testJdbc } from "./testjdbc.js";
@@ -146,8 +146,8 @@ export const testFakes = () => {
   testKSuiteDrive(pack);
   testKSuiteDriveSharing(pack);
 
-  console.log("\n----Test LSN sheets grist----");
-  testLsnSheetsGrist(pack);
+  console.log("\n----Test LSN sheets ----");
+  testLsnSheets(pack);
 
 
   console.log("\n----Test LSN Integration----");

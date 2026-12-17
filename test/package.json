@@ -12,7 +12,7 @@
   "type": "module",
   "scripts": {
     "test": "node test.js",
-    "testlsnsheetsgrist": "node testlsnsheetsgrist.js execute",
+    "testlsnsheets": "node testlsnsheets.js execute",
     "testlock": "node testlock.js execute",
     "testdrive": "node testdrive.js execute",
     "testlsndrive": "node testlsndrive.js execute",

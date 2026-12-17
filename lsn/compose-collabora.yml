@@ -1,0 +1,16 @@
+services:
+  collabora:
+    image: collabora/code:latest
+    container_name: lsn-collabora
+    restart: unless-stopped
+    ports:
+      - "9980:9980"
+    environment:
+      # Replace 8080 with whatever port you access LSN Drive on
+      - aliasgroup1=http://localhost:3080
+      - username=admin
+      - password=admin
+      # Disable SSL completely for local HTTP testing
+      - extra_params=--o:ssl.enable=false --o:net.proto=IPv4
+    networks:
+      - default

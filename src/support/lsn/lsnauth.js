@@ -156,3 +156,39 @@ const getLsnEnv = () => {
 
   return pack;
 };
+
+export const getLsnRustFsEnv = () => {
+  const endpoint =
+    process.env.AWS_S3_DOMAIN_REPLACE ||
+    process.env.LSN_RUSTFS_ENDPOINT ||
+    "http://localhost:9000";
+  const bucket = process.env.AWS_STORAGE_BUCKET_NAME;
+  const region = process.env.AWS_S3_REGION_NAME;
+  const accessKeyId =
+    process.env.AWS_S3_ACCESS_KEY_ID || process.env.RUSTFS_ACCESS_KEY;
+  const secretAccessKey =
+    process.env.AWS_S3_SECRET_ACCESS_KEY || process.env.RUSTFS_SECRET_KEY;
+
+  const missing = [];
+  if (!endpoint) missing.push("LSN_RUSTFS_ENDPOINT / AWS_S3_DOMAIN_REPLACE");
+  if (!bucket) missing.push("AWS_STORAGE_BUCKET_NAME");
+  if (!region) missing.push("AWS_S3_REGION_NAME");
+  if (!accessKeyId) missing.push("AWS_S3_ACCESS_KEY_ID / RUSTFS_ACCESS_KEY");
+  if (!secretAccessKey) {
+    missing.push("AWS_S3_SECRET_ACCESS_KEY / RUSTFS_SECRET_KEY");
+  }
+
+  if (missing.length > 0) {
+    throw new Error(
+      `Missing LSN RustFS/S3 environment variables: ${missing.join(", ")}`,
+    );
+  }
+
+  return {
+    endpoint,
+    bucket,
+    region,
+    accessKeyId,
+    secretAccessKey,
+  };
+};

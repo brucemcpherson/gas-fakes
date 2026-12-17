@@ -743,13 +743,23 @@ export class FakeSpreadsheet {
     return this.deleteSheet(this.getActiveSheet());
   }
 
-  deleteSheet(sheet) {
+deleteSheet(sheet) {
     const { nargs, matchThrow } = signatureArgs(arguments, "Spreadsheet.deleteSheet");
     if (nargs !== 1) matchThrow();
     const id = sheet.getSheetId();
-    this.__meta.sheets = this.__meta.sheets.filter(s => s.properties.sheetId !== id);
+
+    const requests = [
+      {
+        deleteSheet: {
+          sheetId: id,
+        },
+      },
+    ];
+    batchUpdate({ spreadsheet: this, requests });
+
+    this.__meta.sheets = this.__meta.sheets.filter((s) => s.properties.sheetId !== id);
     if (this.__activeSheet && this.__activeSheet.getSheetId() === id) {
-      this.__activeSheet = this.getSheets()[0];
+      this.__activeSheet = this.getSheets()[0] || null;
     }
     return this;
   }
